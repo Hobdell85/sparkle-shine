@@ -201,6 +201,8 @@ main.wrap{padding-top:28px;padding-bottom:80px}
 .jfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
 .jfoot #copyjob{min-height:42px}
 .jfoot #deljob{color:light-dark(#b42318,#ff9b93);font-size:14px}
+.jfoot{flex-wrap:nowrap}.jfoot button{white-space:nowrap}
+.jfoot #deljob.sure{background:#c4321f;color:#fff!important;border-radius:999px;padding:0 14px}
 #docs{display:grid;gap:8px;margin-top:8px}
 .doc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff7fa,#241b27)}
 .doc .ico{flex:none;width:36px;height:44px;border-radius:5px;background:var(--pink);color:#fff;font:700 11px/44px Inter,sans-serif;text-align:center}
@@ -800,7 +802,7 @@ $('#rooms').addEventListener('change',async e=>{
 /* ---------- delete job ---------- */
 $('#deljob').addEventListener('click',async e=>{
   const j=S.cur;if(!j||!db)return;
-  const b=e.currentTarget;if(!b.dataset.c){const h=b.innerHTML;b.dataset.c=1;b.textContent='Tap again to delete this job and its photos';setTimeout(()=>{delete b.dataset.c;b.innerHTML=h},5000);return}
+  const b=e.currentTarget;if(!b.dataset.c){const h=b.innerHTML;b.style.minWidth=b.offsetWidth+'px';b.dataset.c=1;b.innerHTML=h.replace('Delete this Job','Tap to Confirm');b.classList.add('sure');setTimeout(()=>{delete b.dataset.c;b.innerHTML=h;b.classList.remove('sure')},5000);return}
   clearTimeout(saveT);dirty=false;S.cur=null;
   for(const r of j.rooms||[])for(const p of [...r.before,...r.after])dropAsset(p.assetId);
   for(const x of Object.values(j.docs||{}))if(x&&x.id)dropAsset(x.id);
