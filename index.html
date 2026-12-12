@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle &amp; Shine</title>
+<meta name="theme-color" content="#ea4e7e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sparkle &amp; Shine">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&family=Yellowtail&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf2f6,#140f16);--panel:light-dark(#fff,#1e1820);--ink:light-dark(#1f1420,#f6eef3);--mute:light-dark(#6f6170,#b0a3b0);--line:light-dark(#efe1e8,#33283a);--pink:#ea4e7e;--berry:#b52a5a;--pinkd:light-dark(#c3305f,#ff8db0);--soft:light-dark(#fde6ee,#3b1c2a);--shadow:0 1px 2px rgb(120 20 60/.06),0 4px 14px rgb(120 20 60/.07)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);transition:border-color .15s}
+input:hover,select:hover,textarea:hover{border-color:light-dark(#c9c4cc,#48424d)}
+textarea{resize:vertical;min-height:96px}
+:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600;font-size:15px}
+button:hover{border-color:var(--pink)}
+button:not(.p):not(.q){border-color:light-dark(#f0c3d3,#8a4060);color:light-dark(#c3305f,#ffd3e1)}
+button.p.alt{background:var(--berry);border-color:var(--berry)}
+button.p.alt:hover{background:#9e2149}
+button.p{background:var(--pink);border-color:var(--pink);color:#fff}
+button.p:hover{background:#d93d6d}
+button.q{border:0;background:none;color:var(--pinkd);padding:0 6px}
+button:disabled{opacity:.5;cursor:default}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hide{display:none!important}
+#connect{position:fixed;inset:0;z-index:50;background:rgb(30 10 20/.55);display:grid;place-items:center;padding:20px}
+#connect form{background:var(--panel);color:var(--ink);border-radius:16px;padding:22px;width:min(420px,100%);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+#connect h2{font-size:24px;font-weight:800;margin-bottom:8px}
+#connect p{font-size:15px;color:var(--mute);margin:0 0 14px}
+#connect label{margin-top:10px}
+#connect .err{color:light-dark(#b42318,#ff9b93);font-weight:600;margin:10px 0}
+#connect button{width:100%;min-height:50px;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pink);color:#fff;position:relative;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .wrap{display:flex;align-items:center;gap:18px;padding-block:22px 18px;position:relative}
+header img{width:104px;height:104px;border-radius:16px;flex:none;margin-left:auto;order:2;border:4px solid #fff;box-shadow:0 6px 20px rgb(90 0 40/.25)}
+@media(max-width:480px){header img{width:72px;height:72px;border-width:3px}}
+.brand{display:inline-flex;flex-direction:column;align-items:center}
+header h1{font-family:Yellowtail,'Brush Script MT',cursive;font-size:clamp(34px,6vw,52px);font-weight:400;color:#1f3038;letter-spacing:0;line-height:1;color:#fff;text-shadow:0 2px 6px rgb(90 0 40/.25)}
+.brand span{font-family:Montserrat,Inter,sans-serif;font-weight:500;font-size:clamp(12px,1.9vw,17px);letter-spacing:.3em;margin-right:-.3em;color:#fff;line-height:1;margin-top:6px}
+header p{margin-top:10px!important}
+header p{margin:6px 0 0;font-size:15px;color:#fff;opacity:.92}
+nav{background:var(--berry);position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgb(90 0 40/.18)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:#fff;opacity:.85;text-decoration:none;font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px}
+nav a:hover{opacity:1;background:rgb(255 255 255/.12)}
+nav a{display:inline-flex;align-items:center;gap:7px}
+nav .wrap{scrollbar-width:none}nav .wrap::-webkit-scrollbar{display:none}
+@media(max-width:600px){
+nav{position:fixed;top:auto;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 12px rgb(90 0 40/.2)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:6px 4px}
+nav a{flex-direction:column;gap:3px;font-size:11px;padding:7px 2px;border-radius:12px;text-align:center;white-space:nowrap}
+nav a .ic{width:22px;height:22px}
+main.wrap{padding-bottom:110px}
+header .wrap{padding-block:14px 14px}
+header p{font-size:13px}
+}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bar h2{display:flex;align-items:center;gap:12px}
+.ic.h{width:40px;height:40px;padding:8px;border-radius:10px;background:var(--pink);stroke:#fff;stroke-width:2.2}
+nav a[aria-current]{opacity:1;background:#fff;color:var(--berry)}
+#note{background:var(--soft);font-size:14px}
+#note .wrap{padding-block:9px}
+</style>
+<header><svg aria-hidden="true" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid slice"><g fill="#fff"><path opacity=".22" d="M120 30l5 15 15 5-15 5-5 15-5-15-15-5 15-5z"/><path opacity=".15" d="M330 100l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path opacity=".2" d="M560 22l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path opacity=".14" d="M760 118l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><path opacity=".25" d="M900 40l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path opacity=".12" d="M1080 95l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"/><circle opacity=".18" cx="450" cy="60" r="3"/><circle opacity=".2" cx="680" cy="80" r="2.5"/><circle opacity=".16" cx="230" cy="130" r="2"/><circle opacity=".2" cx="1000" cy="20" r="3"/></g></svg><div class="wrap"><img id="logo" alt="Sparkle &amp; Shine Cleaning logo"><div><div class="brand"><h1>Sparkle &amp; Shine</h1><span>CLEANING</span></div><p>Quotes, Invoices &amp; Completion Reports</p></div></div></header>
+<nav><div class="wrap" id="tabs"><a href="#jobs"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg>Jobs</a><a href="#clients"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4 0 4 1.6 4.5 4"/></svg>Clients</a><a href="#prices"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Price List</a><a href="#yearend"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Year End</a><a href="#settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a></div></nav>
+<div id="note" class="hide"><div class="wrap" id="notet"></div></div>
+
+<style>
+main.wrap{padding-top:28px;padding-bottom:80px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.bar h2{font-size:clamp(26px,4vw,34px);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat span{display:block;font-size:13px;font-weight:600;color:var(--mute)}
+.stat b{display:block;font-family:Manrope,Inter,sans-serif;font-size:clamp(18px,2.6vw,28px);white-space:nowrap;font-weight:800;margin-top:2px;color:var(--pinkd)}
+.stat small{font-size:13px;color:var(--mute)}
+.stat.k{background:var(--pink);border-color:var(--pink);color:#fff}.stat.k span,.stat.k small,.stat.k b{color:#fff}.stat.k small{opacity:.9}
+.list{display:grid;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;padding:14px 18px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--panel);text-align:left;width:100%;font-weight:400;min-height:0}
+.item:last-child{border-bottom:0}
+.item:hover{background:light-dark(#fff7fa,#251d28)}
+.item b{font-size:16px;font-weight:700}
+.item small{color:var(--mute);font-size:14px}
+.item .amt{font-weight:700;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--line);color:var(--mute)}
+.tag.Quote{background:var(--soft);color:var(--pinkd)}
+.tag.Invoiced{background:light-dark(#fff3dc,#3a2c12);color:light-dark(#8a5a00,#f3c26b)}
+.tag.Paid{background:light-dark(#e3f4e8,#16301f);color:light-dark(#1d6b37,#8fdca8)}
+.tag.Declined{text-decoration:line-through}
+.tag.Overdue{background:light-dark(#fde2e1,#3d1716);color:light-dark(#b42318,#ff9b93)}
+.empty{padding:32px;text-align:center;color:var(--mute);background:var(--panel)}
+.search{margin-bottom:14px}
+#slist{background:none;border:0;box-shadow:none;gap:12px;overflow:visible}
+</style>
+<main class="wrap">
+
+<section id="v-jobs">
+  <div class="bar"><h2><svg class="ic h" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg>Summary</h2><div class="adds" style="margin:0"><button class="p" id="newquote">+ New Job</button></div></div>
+  <div class="stats" id="stats"></div>
+  <input class="search" id="jq" type="search" placeholder="Search jobs, clients or numbers" aria-label="Search jobs">
+  <div class="list" id="joblist"><div class="empty">Loading jobs…</div></div>
+</section>
+
+<style>
+.sec{border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px;background:var(--panel);box-shadow:var(--shadow)}
+.sec h3{font-size:18px;font-weight:800;color:var(--pinkd);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.g .full{grid-column:1/-1}
+.grp{display:block;font-weight:600;font-size:15px;padding-top:6px;border-top:1px solid var(--line);margin-top:4px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 72px 100px 40px;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.line{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.line>div:first-child{grid-column:1/-1}}
+.line .tot{grid-column:1/-1;font-size:14px;color:var(--mute);text-align:right;margin-top:-4px}
+.line button{padding:0;min-width:40px}
+.tots{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px 12px;align-items:center;margin-top:12px;max-width:380px;margin-left:auto}
+.tots b{text-align:right}
+.tots .big{font-family:Manrope,Inter,sans-serif;font-size:24px;font-weight:800;color:var(--ink)}
+.adds{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.adds select{flex:1 1 220px;width:auto}
+.room{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;background:light-dark(#faf9fb,#18151b)}
+.room>div:first-child{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.room>div:first-child input{font-weight:700;font-size:17px}
+.stage{margin-top:8px}
+.stage>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.stage strong{font-size:13px;font-weight:600;color:var(--mute)}
+.stage.after strong{color:var(--pinkd)}
+.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.pc img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--line)}
+.pc input{border:0;border-top:1px solid var(--line);border-radius:0;font-size:16px;padding:8px}
+.pc div{display:flex;justify-content:space-between}
+.pc div button{min-height:40px;padding:0 10px;border:0;border-radius:0;background:none;font-weight:700;color:var(--mute)}
+.pc div button.rm{color:var(--pinkd)}
+.up{font-size:14px;color:var(--pinkd);font-weight:600;margin-top:6px}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.out{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.out button{min-height:52px;font-size:16px}
+.saved{font-size:14px;color:var(--mute)}
+.jtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px 0 8px;border-radius:999px;font-size:14px}
+.back svg,.access svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.jcard{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:18px 20px;border-radius:16px;background:var(--pink);color:#fff;margin-bottom:16px;box-shadow:0 6px 20px rgb(120 20 60/.18)}
+.jk{font-size:13px;font-weight:600;opacity:.9}
+.jcard h2{font-size:clamp(26px,6vw,34px);font-weight:800;margin:2px 0 4px;color:#fff}
+.jcard p{margin:0;font-size:14px;opacity:.92}
+.jr{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}
+.jr b{font-family:Manrope,Inter,sans-serif;font-size:26px;font-weight:800}
+.jr select{width:auto;border:0;border-radius:999px;background:#fff;color:var(--berry);font-weight:700;font-size:15px;padding:8px 34px 8px 16px}
+.access{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:light-dark(#fff4d6,#3a2c12);color:light-dark(#6b4500,#f3d28b);font-weight:600;margin-bottom:16px;white-space:pre-wrap}
+.access svg{flex:none;margin-top:2px}
+.cam{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cam strong{margin-left:auto;font-size:13px;color:var(--mute)}
+.shoot,.lib{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-weight:700;cursor:pointer}
+.shoot{flex:1;background:var(--pink);color:#fff;font-size:16px}
+.stage.before .shoot{background:var(--berry)}
+.lib{padding:0 14px;border:1px solid var(--line);background:var(--panel);font-size:14px;color:var(--mute)}
+.shoot input,.lib input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chips{display:flex!important;flex-wrap:wrap;gap:4px;padding:6px}
+.chips .chip{min-height:30px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:600;color:var(--mute)}
+.chips .chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.pc{position:relative}
+.pc.wait img{opacity:.6}
+.wt{position:absolute;top:6px;left:6px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff3cd;color:#6b4500}
+.ck{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.ck summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--pinkd);min-height:36px;display:flex;align-items:center}
+.ck label{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:400;color:var(--ink);min-height:40px}
+.ck input{width:22px;height:22px;accent-color:var(--pink);flex:none}
+#qnote{display:block;margin:-6px 0 10px}
+.finish{width:100%;min-height:58px;font-size:18px;margin-bottom:10px}
+.bi{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.out button,.jfoot button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#mkquo{grid-column:1/-1;min-height:58px;font-size:17px}
+#v-job .out{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:520px){#v-job .out{grid-template-columns:minmax(0,1fr)}}
+#accept{background:#1f8a4c;border-color:#1f8a4c!important;color:#fff!important}
+#accept:hover{background:#18723e}
+#decline{background:none;border-color:var(--line)!important;color:var(--mute)!important}
+.jfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.jfoot #copyjob{min-height:42px}
+.jfoot #deljob{color:light-dark(#b42318,#ff9b93);font-size:14px}
+#docs{display:grid;gap:8px;margin-top:8px}
+.doc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff7fa,#241b27)}
+.doc .ico{flex:none;width:36px;height:44px;border-radius:5px;background:var(--pink);color:#fff;font:700 11px/44px Inter,sans-serif;text-align:center}
+.doc div{flex:1 1 180px}
+.doc b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.doc small{color:var(--mute);font-size:13px}
+.doc a,.doc button{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none}
+.doc a{background:var(--pink);color:#fff}
+.share{padding:14px;border-radius:12px;background:var(--soft);margin-bottom:6px}
+.share>button{width:100%;min-height:52px;font-size:16px}
+.remind{background:light-dark(#fff4d6,#3a2c12)}.remind>button{border-color:#c98a00;color:light-dark(#6b4500,#f3d28b)}
+.share p{margin:8px 0 0}
+.em{padding:12px 14px;border:1px dashed var(--line);border-radius:10px;font-size:14px}
+.em p{margin:0 0 6px}.em ol{margin:0 0 10px;padding-left:20px}.em li{margin:6px 0}
+.em a{color:var(--pinkd);font-weight:600}.em textarea{margin-top:8px;font-size:14px;min-height:140px}
+</style>
+<section id="v-job" class="hide">
+  <div class="jtop"><button class="back" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All Jobs</button><span class="saved" id="saved"></span></div>
+  <div class="jcard">
+    <div class="jl"><span class="jk" id="jkind">Invoice</span><h2 id="jt">New Job</h2><p id="jsub"></p></div>
+    <div class="jr"><b id="jtot">£0.00</b><select id="jstatus" aria-label="Job status"><option>Quote</option><option>Declined</option><option>Draft</option><option>Invoiced</option><option>Paid</option></select></div>
+  </div>
+  <div class="access hide" id="accbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><span id="acctext"></span></div>
+
+  <div class="sec">
+    <h3>Job Details</h3>
+    <div class="g">
+      <div><label for="f-no" id="f-nol">Quote No.</label><input id="f-no" data-f="invoiceNo"><small class="saved" id="f-nhint"></small></div>
+      <div><label for="f-qdate">Quote Date</label><input id="f-qdate" type="date" data-f="quoteDate"></div>
+      <div><label for="f-date">Job Date</label><input id="f-date" type="date" data-f="date"></div>
+      <div><label for="f-idate">Invoice Sent</label><input id="f-idate" type="date" data-f="invoicedDate"></div>
+      <div><label for="f-pdate">Date Paid</label><input id="f-pdate" type="date" data-f="paidDate"></div>
+      <div class="full"><label for="f-client">Client</label><select id="f-client"></select></div>
+      <div class="full"><label for="f-acc">Access Notes</label><textarea id="f-acc" data-f="access" rows="2" style="min-height:64px" placeholder="Key safe code, parking, alarm, meters…"></textarea></div>
+      <div class="full" id="fsite"><span class="grp">Site Address</span></div>
+      <div class="full"><label for="fa1">Address Line 1</label><input id="fa1" data-fa="0" autocomplete="off"></div>
+      <div class="full"><label for="fa2">Address Line 2 (Optional)</label><input id="fa2" data-fa="1" autocomplete="off"></div>
+      <div><label for="fa3">Town or City</label><input id="fa3" data-fa="2" autocomplete="off"></div>
+      <div><label for="fa4">Postcode</label><input id="fa4" data-fa="3" autocomplete="off" style="text-transform:uppercase"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3 id="invh">Invoice</h3>
+    <div id="lines"></div>
+    <div class="adds">
+      <select id="addsvc" aria-label="Add from price list"></select>
+      <button id="addcustom">Add Custom Line</button>
+    </div>
+    <div class="tots">
+      <span>Subtotal (£)</span><b id="t-sub">0.00</b>
+      <label for="f-other" style="margin:0">Other (£)</label><input id="f-other" type="number" step="0.01" inputmode="decimal" data-f="other" style="text-align:right">
+      <span>Total (£)</span><b class="big" id="t-tot">0.00</b>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Photos by Room <span class="saved" id="pcount"></span></h3>
+    <div id="assetnote" class="up hide">Only editors of this app can add photos.</div>
+    <span class="up" id="qnote" aria-live="polite"></span>
+    <div id="rooms"></div>
+    <div class="adds">
+      <select id="addroom" aria-label="Add a room"></select>
+      <button id="addroombtn">Add Room</button>
+    </div>
+  </div>
+
+
+  <div class="sec">
+    <h3 id="doch">Create Documents</h3>
+    <button class="p finish" id="finish">Finish Job</button>
+    <div class="out">
+      <button class="p" id="mkquo"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>Create Quote</button>
+      <button id="accept"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Quote Accepted – Make it a Job</button>
+      <button id="decline"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Quote Declined</button>
+      <button id="markpaid">Mark as Paid</button>
+      <button id="mkinv">Create Invoice</button>
+      <button id="mkrep">Create Completion Report</button>
+    </div>
+    <p class="up" id="mkmsg" aria-live="polite"></p>
+    <div id="docs"></div>
+    <div class="jfoot"><button id="copyjob"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>Copy Job</button><button class="q" id="deljob"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Delete this Job</button></div>
+  </div>
+</section>
+
+<section id="v-clients" class="hide">
+  <div class="bar"><h2><svg class="ic h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.4 0 4 1.6 4.5 4"/></svg>Clients</h2><button class="p" id="newclient">Add Client</button></div>
+  <div class="sec hide" id="cform">
+    <h3 id="cft">Client</h3>
+    <div class="g">
+      <div><label for="c-name">Contact Name</label><input id="c-name"></div>
+      <div><label for="c-co">Company</label><input id="c-co"></div>
+      <div><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="off"></div>
+      <div><label for="c-phone">Phone</label><input id="c-phone" type="tel" autocomplete="off"></div>
+      <div class="full"><span class="grp">Billing Address</span></div>
+      <div class="full"><label for="ca1">Address Line 1</label><input id="ca1" data-ca="0" autocomplete="off"></div>
+      <div class="full"><label for="ca2">Address Line 2 (Optional)</label><input id="ca2" data-ca="1" autocomplete="off"></div>
+      <div><label for="ca3">Town or City</label><input id="ca3" data-ca="2" autocomplete="off"></div>
+      <div><label for="ca4">Postcode</label><input id="ca4" data-ca="3" autocomplete="off" style="text-transform:uppercase"></div>
+    </div>
+    <div class="adds"><button class="p" id="csave">Save Client</button><button id="ccancel">Cancel</button><button class="q" id="cdel">Delete</button></div>
+    <div id="chist"></div>
+  </div>
+  <div class="list" id="clist"></div>
+</section>
+
+<section id="v-prices" class="hide">
+  <div class="bar"><h2><svg class="ic h" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>Price List</h2><button class="p" id="newsvc">Add Service</button></div>
+  <p class="saved">Fixed services add as Qty 1. Hourly services add with Qty as hours.</p>
+  <div class="list" id="slist"></div>
+</section>
+
+<style>
+.mrow{display:grid;grid-template-columns:72px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.mrow i{display:block;height:18px;border-radius:4px;background:var(--pink);min-width:2px}
+.mrow b{text-align:right;font-variant-numeric:tabular-nums}
+.mrow.z i{background:var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<section id="v-yearend" class="hide">
+  <div class="bar"><h2><svg class="ic h" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Year End</h2><div class="adds" style="margin:0"><select id="ye-y" aria-label="Year" style="width:auto"></select><button id="ye-csv">Download CSV</button></div></div>
+  <p class="saved">Income counts each job on the date it was paid. The tax year runs from 6 April to 5 April.</p>
+  <div class="stats" id="ye-stats"></div>
+  <div class="sec"><h3>Income by Month</h3><div id="ye-months"></div></div>
+  <div class="sec"><h3>Paid Jobs</h3><div class="scroll"><table class="stack"><thead><tr><th>Invoice</th><th>Paid</th><th>Client</th><th>Site</th><th class="n">Amount</th></tr></thead><tbody id="ye-t"></tbody></table></div></div>
+</section>
+
+<section id="v-settings" class="hide">
+  <div class="bar"><h2><svg class="ic h" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</h2><span class="saved" id="ssaved"></span></div>
+  <div class="sec"><h3>Business</h3><div class="g">
+    <div><label for="s-name">Business Name</label><input id="s-name" data-s="name"></div>
+    <div><label for="s-phone">Phone</label><input id="s-phone" data-s="phone"></div>
+    <div class="full"><label for="s-addr">Address</label><input id="s-addr" data-s="address"></div>
+    <div><label for="s-contact">Contact Name on Documents</label><input id="s-contact" data-s="contact"></div>
+    <div><label for="s-email">Email (Gmail used to send documents)</label><input id="s-email" type="email" data-s="email"></div>
+  </div></div>
+  <div class="sec"><h3>Invoice Numbers</h3><div class="g">
+    <div><label for="s-prefix">Quote Prefix</label><input id="s-prefix" data-s="prefix"></div>
+    <div><label for="s-fprefix">Invoice Prefix</label><input id="s-fprefix" data-s="filePrefix"></div>
+    <div><label for="s-last" id="s-lastl">Last Job Number Used this Year</label><input id="s-last" type="number" inputmode="numeric"></div>
+    <div class="full saved">One number per job: year + job number, e.g. 260011 is 2026, job 0011. The quote is SSC-Q260011, the invoice SSC-I260011 and the job and report SSC-260011. Numbers start again at 0001 each new year.</div>
+    <div class="full saved" id="s-next"></div>
+  </div></div>
+  <div class="sec"><h3>Backup</h3>
+    <p class="saved" style="margin-top:0">Saves every job, client, price and setting to one file. Keep it somewhere safe, such as your email or Google Drive. Photos and PDFs stay in the app.</p>
+    <button class="p" id="backup">Download Backup</button> <span class="saved" id="bkmsg"></span>
+  </div>
+  <div class="sec"><h3>Payment Info</h3><div class="g">
+    <div><label for="s-ben">Beneficiary</label><input id="s-ben" data-s="beneficiary"></div>
+    <div><label for="s-bank">Bank Name</label><input id="s-bank" data-s="bank"></div>
+    <div><label for="s-acc">Account No.</label><input id="s-acc" data-s="account" inputmode="numeric"></div>
+    <div><label for="s-sort">Sort Code</label><input id="s-sort" data-s="sortCode"></div>
+    <div class="full"><label for="s-terms">Payment Terms</label><input id="s-terms" data-s="terms"></div>
+    <div class="full"><label for="s-thanks">Thank-You Line</label><input id="s-thanks" data-s="thanks"></div>
+  </div></div>
+  <div class="sec"><h3>Quotes</h3><div class="g">
+    <div><label for="s-qdays">Quotes Valid for (Days)</label><input id="s-qdays" type="number" inputmode="numeric" data-s="quoteDays"></div>
+    <div class="full saved">The "What's included" lists print at the bottom of each quote. One item per line.</div>
+    <div><label for="s-inc0">Kitchen</label><textarea id="s-inc0" data-sl="0"></textarea></div>
+    <div><label for="s-inc1">Bathroom</label><textarea id="s-inc1" data-sl="1"></textarea></div>
+    <div><label for="s-inc2">Bedrooms &amp; Living</label><textarea id="s-inc2" data-sl="2"></textarea></div>
+  </div></div>
+</section>
+
+</main>
+
+<datalist id="caps">
+<option>Overview</option><option>View from doorway</option><option>Window side</option><option>Door side</option><option>Flooring and skirting</option><option>Worktops and units</option><option>Cupboards and units</option><option>Sink and taps</option><option>Sink and worktop</option><option>Hob and oven</option><option>Oven interior</option><option>Oven shelves</option><option>Oven door glass</option><option>Fridge shelves</option><option>Freezer compartment</option><option>Fridge door and seals</option><option>Bath and taps</option><option>Bath and shower screen</option><option>Shower enclosure</option><option>Shower tray</option><option>Toilet</option><option>Basin and tap</option><option>Wall tiles</option><option>Wardrobe</option><option>Carpet</option><option>Radiator</option>
+</datalist>
+
+<script src="platform.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const LOGO='data:image/jpeg;base64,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';
+const P=window.SSP||{img:id=>'/_blob/'+id,open:id=>'/_blob/'+id,blob:async id=>{const r=await fetch('/_blob/'+id);if(!r.ok)throw new Error('File not found');return r.blob()},use:n=>claude.use(n),shareText:null,email:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(Number(n)||0).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const daysSince=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return 0;return Math.floor((new Date().setHours(0,0,0,0)-new Date(+m[1],+m[2]-1,+m[3]))/864e5)};
+const OVERDUE=14;
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const longDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?ord(+m[3])+' '+MONTHS[+m[2]-1]+' '+m[1]:''};
+const shortDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[3]+m[2]+m[1].slice(2):''};
+const ROOMS=['Living Room','Kitchen','Oven','Fridge Freezer','Dining Room','Hallway','Stairs & Landing','Bathroom','En-suite','Shower Room','Toilet','Bedroom','Bedroom 2','Bedroom 3','Bedrooms','Utility Room','Conservatory','Garage','Other'];
+const DEF={name:'Sparkle & Shine Cleaning',address:'Princes Street, Toddington, LU5 6ED',phone:'07428 734 417',contact:'Debra Hobdell',prefix:'SSC-Q',filePrefix:'SSC-I',lastNumber:0,beneficiary:'',bank:'',account:'',sortCode:'',terms:'Payment due on receipt of this invoice',thanks:'Thank you for your business!',quoteDays:30,included:[[],[],[]]};
+const INC_T=['Kitchen','Bathroom','Bedrooms & Living'];
+
+$('#logo').src=LOGO;
+let db=null,assets=null,dl=null;
+const S={set:{...DEF},setLoaded:false,clients:[],services:[],jobs:[],jobsLoaded:false,cur:null};
+
+function note(t){$('#notet').textContent=t||'';$('#note').classList.toggle('hide',!t)}
+
+/* ---------- routing ---------- */
+const views=['jobs','job','clients','prices','yearend','settings'];
+function route(){
+  const h=location.hash.slice(1)||'jobs';
+  let v=h.startsWith('job-')?'job':(views.includes(h)?h:'jobs');
+  for(const x of views)$('#v-'+x).classList.toggle('hide',x!==v);
+  for(const a of document.querySelectorAll('#tabs a')){const on=a.getAttribute('href')==='#'+(v==='job'?'jobs':v);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
+  if(v==='job')openJob(h.slice(4));else{flush();S.cur=null}
+  if(v==='jobs')renderJobs();
+  if(v==='clients')renderClients();
+  if(v==='prices')renderServices();
+  if(v==='settings')renderSettings();
+  if(v==='yearend')renderYear();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ---------- numbers & totals ---------- */
+function seqOf(no){const p=S.set.prefix||'';if(!no||!no.startsWith(p))return 0;const m=/(\d{1,4})$/.exec(no);return m?+m[1]:0}
+function nextNo(){
+  const yy=String(new Date().getFullYear()).slice(2),base=(S.set.prefix||'')+yy;
+  let max=Number((S.set.lastByYear||{})[yy])||0;
+  for(const j of S.jobs)if((j.invoiceNo||'').startsWith(base))max=Math.max(max,seqOf(j.invoiceNo));
+  return base+String(max+1).padStart(4,'0');
+}
+const sub=j=>(j.lines||[]).reduce((a,l)=>a+(Number(l.qty)||0)*(Number(l.price)||0),0);
+const total=j=>sub(j)+(Number(j.other)||0);
+const nPhotos=j=>(j.rooms||[]).reduce((a,r)=>a+(r.before||[]).length+(r.after||[]).length,0);
+const PC=/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
+function splitAddr(parts){const p=(parts||[]).map(x=>String(x).trim()).filter(Boolean);const o=['','','',''];
+  if(p.length&&PC.test(p[p.length-1]))o[3]=p.pop();if(p.length>1)o[2]=p.pop();o[0]=p.shift()||'';o[1]=p.join(', ');return o}
+const joinAddr=a=>(a||[]).map(x=>String(x||'').trim()).filter(Boolean);
+const invNo=j=>{const st=S.set;return (st.filePrefix&&st.prefix&&(j.invoiceNo||'').startsWith(st.prefix))?st.filePrefix+j.invoiceNo.slice(st.prefix.length):(j.invoiceNo||'')};
+const jobNo=j=>{const m=/(\d{6})\s*$/.exec(j.invoiceNo||'');return m?(S.set.prefix||'SSC-Q').replace(/[A-Za-z]$/,'')+m[1]:(j.invoiceNo||'')};
+const clientOf=j=>S.clients.find(c=>c.id===j.clientId)||j.client||null;
+const clientLabel=c=>c?[c.name,c.company].filter(Boolean).join(', '):'';
+
+/* ---------- jobs list ---------- */
+function statusTag(j){
+  const st=j.status||'Draft';
+  if(st==='Invoiced'){const d=daysSince(j.invoicedDate||j.date);return d>OVERDUE?`<span class="tag Overdue">Overdue · ${d} days</span>`:`<span class="tag Invoiced">Invoiced${d>0?' · '+d+(d===1?' day':' days'):''}</span>`}
+  if(st==='Paid'&&j.paidDate)return `<span class="tag Paid">Paid ${esc(j.paidDate.slice(8)+'/'+j.paidDate.slice(5,7))}</span>`;
+  return `<span class="tag ${esc(st)}">${esc(st)}</span>`;
+}
+function renderJobs(){
+  const el=$('#joblist');
+  if(S.jobsLoaded||S.jobs.length){
+    const by=st=>S.jobs.filter(j=>(j.status||'Draft')===st),sum=a=>a.reduce((t,j)=>t+total(j),0);
+    const m=today().slice(0,7),paidM=by('Paid').filter(j=>(j.paidDate||j.date||'').startsWith(m)),od=by('Invoiced').filter(j=>daysSince(j.invoicedDate||j.date)>OVERDUE);
+    const q=by('Quote'),inv=by('Invoiced'),dr=by('Draft');
+    $('#stats').innerHTML=[['Open Quotes','£'+money(sum(q)),q.length+(q.length===1?' quote':' quotes')],['Jobs in Progress',String(dr.length),'£'+money(sum(dr))+' to invoice'],['Awaiting Payment','£'+money(sum(inv)),inv.length+(inv.length===1?' invoice':' invoices')+(od.length?' · '+od.length+' overdue':''),'k'],['Paid this Month','£'+money(sum(paidM)),paidM.length+(paidM.length===1?' job':' jobs')]]
+      .map(([a,b,c,k])=>`<div class="stat ${k||''}"><span>${esc(a)}</span><b>${esc(b)}</b><small>${esc(c)}</small></div>`).join('');
+  }
+  if(!S.jobsLoaded&&!S.jobs.length)return;
+  const q=$('#jq').value.trim().toLowerCase();
+  const js=S.jobs.filter(j=>!q||[j.site,j.invoiceNo,clientLabel(clientOf(j))].join(' ').toLowerCase().includes(q));
+  if(!js.length){el.innerHTML='<div class="empty">'+(q?'No jobs match that search.':'No jobs yet. Tap <b>+ New Job</b> to start one.')+'</div>';return}
+  el.innerHTML=js.map(j=>`<button class="item" data-id="${esc(j.id)}"><b>${esc(j.site||'No address yet')}</b><span class="amt">£${esc(money(total(j)))}</span><small>Job ${esc(jobNo(j))} · ${esc(longDate(/Quote|Declined/.test(j.status)?(j.quoteDate||j.date):j.date))}${clientOf(j)?' · '+esc(clientLabel(clientOf(j))):''}</small><small style="text-align:right">${statusTag(j)}${/Quote|Declined/.test(j.status)?'':' '+nPhotos(j)+' photos'}</small></button>`).join('');
+}
+$('#joblist').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)location.hash='job-'+b.dataset.id});
+$('#jq').addEventListener('input',renderJobs);
+$('#newquote').addEventListener('click',()=>newJob(true));
+async function newJob(q){
+  if(!db){note('Jobs can only be saved once the app is connected.');return}
+  const c=S.clients.length===1?S.clients[0]:null;
+  if(!S.setLoaded){note('Still loading settings, try again in a moment.');return}
+  const no=nextNo();
+  const j={id:uid('j'),invoiceNo:no,date:today(),site:'',clientId:c?c.id:'',client:c?{name:c.name,company:c.company,address:c.address}:null,lines:[],other:0,rooms:[],reportService:'',status:q?'Quote':'Draft',quoteDate:q?today():'',createdAt:Date.now(),updatedAt:Date.now()};
+  S.jobs.unshift(j);
+  try{await db.doc('jobs/'+j.id).set(j)}catch(err){note('Could not save: '+err.message);return}
+  // record the number as used, so a declined or deleted quote never frees it
+  const yy=no.slice((S.set.prefix||'').length,(S.set.prefix||'').length+2),n=seqOf(no),L={...(S.set.lastByYear||{})};
+  if(n>(Number(L[yy])||0)){L[yy]=n;S.set.lastByYear=L;db.doc('app/settings').set({...S.set}).catch(()=>{})}
+  location.hash='job-'+j.id;
+}
+
+/* ---------- job editor ---------- */
+let saveT=null,saving=Promise.resolve(),dirty=false;
+function touch(){dirty=true;$('#saved').textContent='Saving…';clearTimeout(saveT);saveT=setTimeout(flush,700)}
+function flush(){
+  clearTimeout(saveT);
+  if(!dirty||!S.cur||!db)return saving;
+  dirty=false;const j=S.cur;j.updatedAt=Date.now();const body=JSON.parse(JSON.stringify(j,(k,v)=>k[0]==='_'?undefined:v));
+  saving=saving.then(()=>db.doc('jobs/'+j.id).set(body)).then(()=>{if(!dirty)$('#saved').textContent='Saved'}).catch(err=>{$('#saved').textContent='Not saved: '+err.message;dirty=true});
+  return saving;
+}
+function openJob(id){
+  const j=S.jobs.find(x=>x.id===id);
+  if(!j){$('#jt').textContent=S.jobsLoaded?'Job not found':'Loading…';S.cur=null;return}
+  if(S.cur&&S.cur.id===id)return;
+  S.cur=JSON.parse(JSON.stringify(j));dirty=false;$('#saved').textContent='';
+  fillJob();
+}
+function jhead(){const j=S.cur;if(!j)return;const q=/Quote|Declined/.test(j.status);$('#jkind').textContent=q?'Quote':'Job';$('#jt').textContent=jobNo(j)||'Job';$('#jsub').textContent=[j.site,clientLabel(clientOf(j))].filter(Boolean).join(' · ')||'Add the address and client below';$('#jtot').textContent='£'+money(total(j));const a=(j.access||'').trim();$('#accbox').classList.toggle('hide',!a);$('#acctext').textContent=a}
+function fillJob(){
+  const j=S.cur;
+  jhead();
+  for(const el of document.querySelectorAll('#v-job [data-f]'))el.value=j[el.dataset.f]??'';
+  const sa=j.siteParts&&j.siteParts.length===4?j.siteParts:splitAddr((j.site||'').split(','));
+  for(const el of document.querySelectorAll('[data-fa]'))el.value=sa[+el.dataset.fa]||'';
+  $('#jstatus').value=j.status||'Draft';mode();
+  renderClientSelect();renderLines();renderRooms();fillAddSvc();
+  $('#mkmsg').textContent='';renderDocs();
+}
+for(const el of document.querySelectorAll('#v-job [data-f]'))el.addEventListener('input',()=>{
+  if(!S.cur)return;const f=el.dataset.f;S.cur[f]=el.type==='number'?(el.value===''?0:Number(el.value)):el.value;
+  jhead();
+  if(f==='other')updTotals();
+  touch();
+});
+for(const el of document.querySelectorAll('[data-fa]'))el.addEventListener('input',()=>{
+  if(!S.cur)return;const a=[...document.querySelectorAll('[data-fa]')].map(x=>x.dataset.fa==='3'?x.value.toUpperCase():x.value);
+  S.cur.siteParts=a;S.cur.site=joinAddr(a).join(', ');jhead();touch();
+});
+$('#jstatus').addEventListener('change',e=>{if(S.cur){S.cur.status=e.target.value;stamp();if(/Quote|Declined/.test(S.cur.status)&&!S.cur.quoteDate){S.cur.quoteDate=today();$('#f-qdate').value=S.cur.quoteDate}mode();touch()}});
+function stamp(){const j=S.cur;if(!j)return;
+  if(/Invoiced|Paid/.test(j.status)&&!j.invoicedDate){j.invoicedDate=today();$('#f-idate').value=j.invoicedDate}
+  if(j.status==='Paid'&&!j.paidDate){j.paidDate=today();$('#f-pdate').value=j.paidDate}}
+function mode(){
+  const j=S.cur;if(!j)return;jhead();const q=j.status==='Quote'||j.status==='Declined';
+  $('#f-idate').parentElement.classList.toggle('hide',!/Invoiced|Paid/.test(j.status));
+  $('#f-pdate').parentElement.classList.toggle('hide',j.status!=='Paid');
+  $('#markpaid').classList.toggle('hide',j.status!=='Invoiced');
+  $('#f-nol').textContent='Quote No.';$('#f-nhint').textContent=q?'':'Invoice '+invNo(j)+' · Job '+jobNo(j);$('#invh').textContent=q?'Quote':'Invoice';
+  $('#f-qdate').parentElement.classList.toggle('hide',!q&&!j.quoteDate);
+  $('#f-date').parentElement.classList.toggle('hide',q);
+  $('#accept').classList.toggle('hide',!q);$('#decline').classList.toggle('hide',j.status!=='Quote');const dd=j.docs||{};$('#mkquo').classList.toggle('hide',!q||!!dd.quote);
+  $('#mkinv').classList.toggle('hide',q||!!dd.invoice);$('#finish').classList.toggle('hide',q||!!(dd.invoice&&dd.report));$('#mkrep').classList.toggle('hide',q||!!dd.report);
+  $('#doch').textContent=(q?dd.quote:(dd.invoice&&dd.report))?'Documents':'Create Documents';
+  for(const s of document.querySelectorAll('#v-job .sec'))if(s.contains($('#rooms')))s.classList.toggle('hide',q);
+}
+$('#markpaid').addEventListener('click',()=>{if(!S.cur)return;S.cur.status='Paid';$('#jstatus').value='Paid';stamp();mode();touch();$('#mkmsg').textContent='Marked as paid today. Change the Date Paid above if it was a different day.'});
+$('#decline').addEventListener('click',()=>{if(!S.cur)return;S.cur.status='Declined';$('#jstatus').value='Declined';mode();touch();$('#mkmsg').textContent='Marked as declined. Its number stays used, and the next quote or job gets the next number.'});
+$('#accept').addEventListener('click',()=>{if(!S.cur)return;if(autoRooms())renderRooms();S.cur.status='Draft';if(!S.cur.date)S.cur.date=today();$('#jstatus').value='Draft';$('#f-date').value=S.cur.date;mode();touch();$('#mkmsg').textContent='Now a job. Add photos as you go, then download the invoice and report.'});
+$('#back').addEventListener('click',()=>{location.hash='jobs'});
+
+function renderClientSelect(){
+  const j=S.cur;if(!j)return;
+  const opts=['<option value="">Choose a Client…</option>'].concat(S.clients.map(c=>`<option value="${esc(c.id)}">${esc(clientLabel(c))}</option>`));
+  if(j.clientId&&!S.clients.find(c=>c.id===j.clientId)&&j.client)opts.push(`<option value="${esc(j.clientId)}">${esc(clientLabel(j.client))}</option>`);
+  opts.push('<option value="__new">+ Add a New Client</option>');
+  $('#f-client').innerHTML=opts.join('');$('#f-client').value=j.clientId||'';
+}
+$('#f-client').addEventListener('change',e=>{
+  if(!S.cur)return;
+  if(e.target.value==='__new'){flush();location.hash='clients';setTimeout(()=>editClient(null),0);return}
+  const c=S.clients.find(x=>x.id===e.target.value);
+  S.cur.clientId=c?c.id:'';S.cur.client=c?{name:c.name,company:c.company,address:c.address}:null;jhead();touch();
+});
+
+function renderLines(){
+  const j=S.cur;
+  $('#lines').innerHTML=(j.lines||[]).map((l,i)=>`<div class="line" data-i="${i}">
+    <div><label for="ld${i}">Description</label><input id="ld${i}" data-k="desc" value="${esc(l.desc)}"></div>
+    <div><label for="lq${i}">${l.hourly?'Hours':'Qty'}</label><input id="lq${i}" data-k="qty" type="number" step="${l.hourly?'0.25':'1'}" inputmode="decimal" value="${esc(l.qty)}"></div>
+    <div><label for="lp${i}">${l.hourly?'Rate (£/hr)':'Unit Price (£)'}</label><input id="lp${i}" data-k="price" type="number" step="0.01" inputmode="decimal" value="${esc(l.price)}"></div>
+    <button class="q rm" aria-label="Remove line">✕</button>
+    <div class="tot" data-t>£${esc(money((Number(l.qty)||0)*(Number(l.price)||0)))}</div></div>`).join('')||'<div class="empty">No invoice lines yet. Add one from your price list or a custom line.</div>';
+  updTotals();
+}
+$('#lines').addEventListener('input',e=>{
+  const row=e.target.closest('.line'),k=e.target.dataset.k;if(!row||!k||!S.cur)return;
+  const l=S.cur.lines[+row.dataset.i];l[k]=k==='desc'?e.target.value:(e.target.value===''?0:Number(e.target.value));
+  row.querySelector('[data-t]').textContent='£'+money((Number(l.qty)||0)*(Number(l.price)||0));
+  updTotals();touch();
+});
+$('#lines').addEventListener('click',e=>{
+  if(!e.target.closest('.rm')||!S.cur)return;
+  S.cur.lines.splice(+e.target.closest('.line').dataset.i,1);renderLines();touch();
+});
+function updTotals(){if(!S.cur)return;$('#t-sub').textContent=money(sub(S.cur));$('#t-tot').textContent=money(total(S.cur));jhead()}
+function fillAddSvc(){
+  $('#addsvc').innerHTML='<option value="">Add from Price List…</option>'+S.services.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — £${esc(money(s.price))}${s.hourly?'/hr':''}</option>`).join('');
+}
+$('#addsvc').addEventListener('change',e=>{
+  const s=S.services.find(x=>x.id===e.target.value);e.target.value='';if(!s||!S.cur)return;
+  S.cur.lines.push({desc:s.name,qty:1,price:Number(s.price)||0,hourly:!!s.hourly});renderLines();if(autoRooms())renderRooms();touch();
+});
+$('#addcustom').addEventListener('click',()=>{if(!S.cur)return;S.cur.lines.push({desc:'',qty:1,price:0,hourly:false});renderLines();touch();const ins=document.querySelectorAll('#lines [data-k=desc]');ins[ins.length-1]?.focus()});
+
+/* ---------- rooms & photos ---------- */
+$('#addroom').innerHTML='<option value="">Choose a Room…</option>'+ROOMS.map(r=>`<option>${esc(r)}</option>`).join('');
+$('#addroombtn').addEventListener('click',()=>{
+  if(!S.cur)return;const v=$('#addroom').value||'Room';$('#addroom').value='';
+  S.cur.rooms.push({id:uid('r'),name:v==='Other'?'':v,before:[],after:[]});renderRooms();touch();
+  if(v==='Other'){const ins=document.querySelectorAll('#rooms .rn');ins[ins.length-1]?.focus()}
+});
+/* rooms from the invoice lines */
+function roomsFor(lines){
+  const out=[];
+  for(const l of lines||[]){
+    const d=(l.desc||'').toLowerCase(),m=/(\d+)\s*bedroom/.exec(d);
+    if(/^clean/.test(d)){
+      out.push('Kitchen','Oven','Fridge Freezer');
+      if(!/studio/.test(d)||m)out.push('Living Room');
+      out.push('Bathroom');
+      const n=m?+m[1]:0;
+      if(n===1)out.push('Bedroom');else for(let i=1;i<=n;i++)out.push('Bedroom '+i);
+      if(/ensuite|en-suite/.test(d))out.push('Ensuite');
+    }else if(/additional room/.test(d)){
+      const q=Math.max(1,Math.round(Number(l.qty)||1)),x=(l.desc.split(/[–-]/).slice(1).join('-').trim())||'Extra Room';
+      const name=/second bathroom/i.test(x)?'Bathroom 2':x;
+      for(let i=0;i<q;i++)out.push(q>1?`${name} ${i+1}`:name);
+    }
+  }
+  return out;
+}
+function autoRooms(){
+  const j=S.cur;if(!j)return 0;
+  const have=new Set((j.rooms||[]).map(r=>(r.name||'').toLowerCase()));let n=0;
+  for(const name of roomsFor(j.lines))if(!have.has(name.toLowerCase())){j.rooms.push({id:uid('r'),name,before:[],after:[]});have.add(name.toLowerCase());n++}
+  return n;
+}
+/* caption suggestions per room */
+const CAPS={kitchen:['Overview','Worktops and units','Sink and taps','Hob and extractor','Cupboards inside','Floor'],oven:['Oven interior','Oven door glass','Oven shelves','Hob'],fridge:['Fridge shelves','Freezer compartment','Door and seals','Drawers'],bath:['Overview','Bath and taps','Shower and screen','Toilet','Basin and tap','Tiles and grout'],ensuite:['Overview','Shower enclosure','Shower tray','Toilet','Basin and tap'],bed:['View from doorway','Window side','Wardrobe','Carpet','Skirting and radiator'],living:['View from doorway','Window side','Flooring and skirting','Radiator'],other:['Overview','Window side','Door side','Flooring']};
+function capsFor(name){const n=(name||'').toLowerCase();
+  return CAPS[/oven/.test(n)?'oven':/fridge|freezer/.test(n)?'fridge':/kitchen/.test(n)?'kitchen':/ensuite|en-suite|shower/.test(n)?'ensuite':/bath|toilet|wc/.test(n)?'bath':/bed/.test(n)?'bed':/living|lounge|dining|study/.test(n)?'living':'other']}
+/* checklist per room, from Settings > Quotes > What's included */
+function listFor(name){const n=(name||'').toLowerCase(),inc=S.set.included||[];
+  if(/oven|fridge|freezer/.test(n))return [];
+  if(/kitchen/.test(n))return inc[0]||[];
+  if(/bath|ensuite|en-suite|shower|toilet|wc/.test(n))return inc[1]||[];
+  return inc[2]||[];}
+const checkDone=r=>{const L=listFor(r.name);return !L.length||L.every((_,i)=>(r.checked||[]).includes(i))};
+/* offline photo queue (IndexedDB) */
+const LOCAL={};let idb=null;
+function openIdb(){return idb||(idb=new Promise((res,rej)=>{try{const q=indexedDB.open('ss-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('q',{keyPath:'id'});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}))}
+async function idbDo(mode,fn){const d=await openIdb();return new Promise((res,rej)=>{const t=d.transaction('q',mode),s=t.objectStore('q'),r=fn(s);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}
+const qPut=rec=>idbDo('readwrite',s=>s.put(rec)),qDel=id=>idbDo('readwrite',s=>s.delete(id)),qAll=()=>idbDo('readonly',s=>s.getAll());
+function findPhoto(j,pid){for(const r of j.rooms||[])for(const st of ['before','after']){const p=(r[st]||[]).find(x=>x.id===pid);if(p)return p}return null}
+const pendingCount=j=>(j.rooms||[]).reduce((t,r)=>t+[...(r.before||[]),...(r.after||[])].filter(p=>!p.assetId).length,0);
+let pumping=false;
+async function pump(){
+  if(pumping||!assets||!db)return;pumping=true;
+  try{
+    const recs=await qAll().catch(()=>[]);
+    for(const rec of recs){
+      if(!navigator.onLine)break;
+      const live=S.cur&&S.cur.id===rec.jobId?S.cur:S.jobs.find(x=>x.id===rec.jobId);
+      if(!live&&S.jobsLoaded){await qDel(rec.id).catch(()=>{});continue}
+      if(!live)continue;
+      let r;try{r=await assets.upload(rec.blob)}catch(err){break}
+      const j=S.cur&&S.cur.id===rec.jobId?S.cur:JSON.parse(JSON.stringify(S.jobs.find(x=>x.id===rec.jobId)||{}));
+      const p=findPhoto(j,rec.id);
+      if(!p){dropAsset(r.id);await qDel(rec.id).catch(()=>{});continue}
+      p.assetId=r.id;delete p.pending;
+      if(j===S.cur){touch();await flush()}else{j.updatedAt=Date.now();await db.doc('jobs/'+j.id).set(JSON.parse(JSON.stringify(j,(k,v)=>k[0]==='_'?undefined:v))).catch(()=>{})}
+      await qDel(rec.id).catch(()=>{});
+      if(S.cur===j)updPhoto(rec.id);
+    }
+  }finally{pumping=false;if(S.cur)updQueueNote()}
+}
+addEventListener('online',()=>pump());setInterval(()=>{if(navigator.onLine)pump()},20000);
+(async()=>{try{for(const rec of await qAll())LOCAL[rec.id]=URL.createObjectURL(rec.blob)}catch(_){}})();
+function updQueueNote(){if(!S.cur)return;const n=pendingCount(S.cur);$('#qnote').textContent=n?`${n} photo${n===1?'':'s'} waiting to upload${navigator.onLine?'…':' – will send when you have signal'}`:'';}
+function updPhoto(pid){const c=document.querySelector(`.pc[data-pid="${pid}"]`);if(c){c.classList.remove('wait');c.querySelector('.wt')?.remove()}updQueueNote()}
+function photoCard(p,ri,st,pi,room){
+  const src=p.assetId?P.img(p.assetId):(LOCAL[p.id]||'');
+  const chips=capsFor(room.name).map(c=>`<button class="chip${p.cap===c?' on':''}" data-chip="${esc(c)}">${esc(c)}</button>`).join('');
+  return `<div class="pc${p.assetId?'':' wait'}" data-pid="${esc(p.id)}" data-r="${ri}" data-s="${st}" data-p="${pi}"><img alt="" loading="lazy" src="${esc(src)}">${p.assetId?'':'<span class="wt">Waiting for signal</span>'}<input list="caps" data-cap value="${esc(p.cap)}" placeholder="Caption" aria-label="Caption"><div class="chips">${chips}</div><div><button data-mv="-1" aria-label="Move left">‹</button><button class="rm" data-rmp>${p._confirm?'Remove?':'Remove'}</button><button data-mv="1" aria-label="Move right">›</button></div></div>`;
+}
+function renderRooms(){
+  const j=S.cur;if(!j)return;
+  const canUp=!!assets;
+  $('#assetnote').classList.toggle('hide',canUp||!db);
+  $('#rooms').innerHTML=(j.rooms||[]).map((r,ri)=>{const L=listFor(r.name),ck=r.checked||[];return `<div class="room" data-r="${ri}">
+    <div><input class="rn" data-rn value="${esc(r.name)}" placeholder="Room Name" aria-label="Room name"><button class="q" data-rmv="-1" aria-label="Move room up">↑</button><button class="q" data-rmv="1" aria-label="Move room down">↓</button><button class="q" data-rmr aria-label="Remove room">✕</button></div>
+    ${['before','after'].map(st=>`<div class="stage ${st}"><div class="cam">${canUp?`<label class="shoot">Take ${st==='before'?'Before':'After'}<input type="file" accept="image/*" capture="environment" data-up="${st}"></label><label class="lib">Library<input type="file" accept="image/*" multiple data-up="${st}"></label>`:''}<strong>${(r[st]||[]).length}</strong></div>
+      <div class="ph">${(r[st]||[]).map((p,pi)=>photoCard(p,ri,st,pi,r)).join('')}</div><div class="up" data-prog></div></div>`).join('')}
+    ${L.length?`<details class="ck"${checkDone(r)?'':''}><summary>Checklist · ${L.filter((_,i)=>ck.includes(i)).length} of ${L.length}${checkDone(r)?' ✓':''}</summary>${L.map((it,i)=>`<label><input type="checkbox" data-ck="${i}"${ck.includes(i)?' checked':''}> ${esc(it)}</label>`).join('')}</details>`:''}
+  </div>`}).join('')||`<div class="empty">No rooms yet. ${(j.lines||[]).length?'<button class="p" id="mkrooms">Set Up Rooms from the Invoice</button>':'Add an invoice line and the rooms will set themselves up.'}</div>`;
+  $('#pcount').textContent=nPhotos(j)+' photos';
+  updQueueNote();
+}
+const roomEl=e=>{const r=e.target.closest('.room');return r?S.cur.rooms[+r.dataset.r]:null};
+$('#rooms').addEventListener('input',e=>{
+  if(!S.cur)return;
+  if(e.target.matches('[data-rn]')){roomEl(e).name=e.target.value;touch();return}
+  if(e.target.matches('[data-cap]')){const c=e.target.closest('.pc');S.cur.rooms[+c.dataset.r][c.dataset.s][+c.dataset.p].cap=e.target.value;c.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.chip===e.target.value));touch()}
+});
+$('#rooms').addEventListener('click',async e=>{
+  if(!S.cur)return;const t=e.target;
+  if(t.id==='mkrooms'){autoRooms();renderRooms();touch();return}
+  if(t.matches('[data-chip]')){const c=t.closest('.pc'),p=S.cur.rooms[+c.dataset.r][c.dataset.s][+c.dataset.p];p.cap=t.dataset.chip;c.querySelector('[data-cap]').value=p.cap;c.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===t));touch();return}
+  if(t.matches('[data-rmv]')){const i=+t.closest('.room').dataset.r,k=i+Number(t.dataset.rmv),R=S.cur.rooms;if(k<0||k>=R.length)return;[R[i],R[k]]=[R[k],R[i]];renderRooms();touch();return}
+  if(t.matches('[data-rmr]')){
+    const i=+t.closest('.room').dataset.r,r=S.cur.rooms[i];
+    if((r.before.length+r.after.length)&&!r._confirm){r._confirm=true;t.textContent='Remove room and its photos?';setTimeout(()=>{delete r._confirm},4000);return}
+    S.cur.rooms.splice(i,1);for(const p of [...r.before,...r.after]){dropAsset(p.assetId);qDel(p.id).catch(()=>{})}renderRooms();touch();return}
+  const c=t.closest('.pc');if(!c)return;
+  const arr=S.cur.rooms[+c.dataset.r][c.dataset.s],pi=+c.dataset.p;
+  if(t.matches('[data-mv]')){const k=pi+Number(t.dataset.mv);if(k<0||k>=arr.length)return;[arr[pi],arr[k]]=[arr[k],arr[pi]];renderRooms();touch()}
+  if(t.matches('[data-rmp]')){
+    if(!arr[pi]._confirm){arr[pi]._confirm=true;t.textContent='Remove?';setTimeout(()=>{if(arr[pi]){delete arr[pi]._confirm;t.textContent='Remove'}},4000);return}
+    const [p]=arr.splice(pi,1);dropAsset(p.assetId);qDel(p.id).catch(()=>{});renderRooms();touch()}
+});
+function dropAsset(id){if(assets&&id)assets.delete(id).catch(()=>{})}
+async function shrink(file){
+  let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(_){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+  const w=src.width,h=src.height,k=Math.min(1,1800/Math.max(w,h));
+  const cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);
+  cv.getContext('2d').drawImage(src,0,0,cv.width,cv.height);
+  return new Promise(r=>cv.toBlob(r,'image/jpeg',.84));
+}
+$('#rooms').addEventListener('change',async e=>{
+  if(e.target.matches('[data-ck]')&&S.cur){const r=roomEl(e),i=+e.target.dataset.ck,ck=new Set(r.checked||[]);e.target.checked?ck.add(i):ck.delete(i);r.checked=[...ck].sort((a,b)=>a-b);
+    const L=listFor(r.name),sm=e.target.closest('details').querySelector('summary');sm.textContent=`Checklist · ${r.checked.filter(x=>x<L.length).length} of ${L.length}${checkDone(r)?' ✓':''}`;touch();return}
+  const inp=e.target;if(!inp.matches('[data-up]')||!S.cur||!assets)return;
+  const files=[...inp.files];inp.value='';if(!files.length)return;
+  const job=S.cur,room=roomEl(e),st=inp.dataset.up;
+  for(const f of files){
+    const blob=await shrink(f),p={id:uid('p'),cap:''};
+    room[st].push(p);LOCAL[p.id]=URL.createObjectURL(blob);
+    try{await qPut({id:p.id,jobId:job.id,blob})}
+    catch(_){ // no local storage on this phone: upload straight away
+      try{const r=await assets.upload(blob);p.assetId=r.id}catch(err){room[st].pop();note('A photo could not be saved. Check your signal and try again.')}
+    }
+  }
+  if(S.cur===job){renderRooms();touch()}
+  pump();
+});
+
+/* ---------- delete job ---------- */
+$('#deljob').addEventListener('click',async e=>{
+  const j=S.cur;if(!j||!db)return;
+  const b=e.currentTarget;if(!b.dataset.c){const h=b.innerHTML;b.dataset.c=1;b.textContent='Tap again to delete this job and its photos';setTimeout(()=>{delete b.dataset.c;b.innerHTML=h},5000);return}
+  clearTimeout(saveT);dirty=false;S.cur=null;
+  for(const r of j.rooms||[])for(const p of [...r.before,...r.after])dropAsset(p.assetId);
+  for(const x of Object.values(j.docs||{}))if(x&&x.id)dropAsset(x.id);
+  try{await db.doc('jobs/'+j.id).delete()}catch(err){note('Could not delete: '+err.message)}
+  location.hash='jobs';
+});
+
+/* ---------- clients ---------- */
+let editingClient=null;
+function renderClients(){
+  $('#clist').innerHTML=S.clients.map(c=>{const js=S.jobs.filter(j=>j.clientId===c.id&&/Invoiced|Paid/.test(j.status));return `<button class="item" data-id="${esc(c.id)}"><b>${esc(c.name||c.company)}</b><span class="amt">£${esc(money(js.reduce((t,j)=>t+total(j),0)))}</span><small>${esc([c.company,...(c.address||[])].filter(Boolean).join(', '))}</small><small style="text-align:right">${js.length} ${js.length===1?'job':'jobs'}</small></button>`}).join('')||'<div class="empty">No clients yet.</div>';
+}
+function renderHist(c){
+  const el=$('#chist');if(!c){el.innerHTML='';return}
+  const js=S.jobs.filter(j=>j.clientId===c.id).sort((a,b)=>(b.date||b.quoteDate||'').localeCompare(a.date||a.quoteDate||''));
+  if(!js.length){el.innerHTML='<p class="saved" style="margin-top:16px">No jobs for this client yet.</p>';return}
+  const done=js.filter(j=>/Invoiced|Paid/.test(j.status)),spend=done.reduce((t,j)=>t+total(j),0),owed=js.filter(j=>j.status==='Invoiced').reduce((t,j)=>t+total(j),0);
+  const cnt={};for(const j of done){const k=(j.lines||[])[0]?.desc;if(k)cnt[k]=(cnt[k]||0)+1}
+  const usual=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  el.innerHTML=`<span class="grp" style="margin-top:20px">Job History</span>
+    <div class="stats" style="margin:10px 0">${[['Jobs',String(done.length)],['Total Spend','£'+money(spend)],['Outstanding','£'+money(owed)],['Average Job','£'+money(done.length?spend/done.length:0)]].map(([a,b])=>`<div class="stat"><span>${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
+    ${usual?`<p class="saved">Usual booking: ${esc(usual[0])}</p>`:''}
+    <div class="list">${js.map(j=>`<a class="item" href="#job-${esc(j.id)}" style="text-decoration:none;color:inherit"><b>${esc(j.site||'No address')}</b><span class="amt">£${esc(money(total(j)))}</span><small>Job ${esc(jobNo(j))} · ${esc(longDate(j.date||j.quoteDate))}</small><small style="text-align:right"><span class="tag ${esc(j.status||'Draft')}">${esc(j.status||'Draft')}</span></small></a>`).join('')}</div>`;
+}
+function editClient(c){
+  editingClient=c?c.id:uid('c');
+  $('#cft').textContent=c?'Edit Client':'New Client';
+  $('#c-name').value=c?.name||'';$('#c-co').value=c?.company||'';$('#c-email').value=c?.email||'';$('#c-phone').value=c?.phone||'';renderHist(c);const ca=splitAddr(c?.address);for(const el of document.querySelectorAll('[data-ca]'))el.value=ca[+el.dataset.ca]||'';
+  $('#cdel').classList.toggle('hide',!c);$('#cform').classList.remove('hide');$('#c-name').focus();
+}
+$('#newclient').addEventListener('click',()=>editClient(null));
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)editClient(S.clients.find(c=>c.id===b.dataset.id))});
+$('#ccancel').addEventListener('click',()=>$('#cform').classList.add('hide'));
+$('#csave').addEventListener('click',async()=>{
+  if(!db)return;
+  const c={id:editingClient,name:$('#c-name').value.trim(),company:$('#c-co').value.trim(),email:$('#c-email').value.trim(),phone:$('#c-phone').value.trim(),address:joinAddr([...document.querySelectorAll('[data-ca]')].map(x=>x.dataset.ca==='3'?x.value.toUpperCase():x.value))};
+  try{await db.doc('clients/'+c.id).set(c);$('#cform').classList.add('hide')}catch(err){note('Could not save client: '+err.message)}
+});
+$('#cdel').addEventListener('click',async e=>{
+  if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Tap again to delete';return}
+  delete e.target.dataset.c;e.target.textContent='Delete';
+  try{await db.doc('clients/'+editingClient).delete();$('#cform').classList.add('hide')}catch(err){note(err.message)}
+});
+
+/* ---------- price list ---------- */
+function renderServices(){
+  $('#slist').innerHTML=S.services.map(s=>`<div class="sec" data-id="${esc(s.id)}" style="margin:0"><div class="g">
+    <div class="full"><label>Service</label><input data-k="name" value="${esc(s.name)}"></div>
+    <div><label>Price (£)</label><input data-k="price" type="number" step="0.01" inputmode="decimal" value="${esc(s.price)}"></div>
+    <div><label>Charged</label><select data-k="hourly"><option value="">Fixed Price</option><option value="1" ${s.hourly?'selected':''}>Per Hour</option></select></div>
+  </div><div class="adds"><button class="q" data-del>Remove</button></div></div>`).join('')||'<div class="empty">No services yet. Add your standard cleans and their prices.</div>';
+}
+const svcT={};
+$('#slist').addEventListener('input',e=>{
+  const card=e.target.closest('[data-id]'),k=e.target.dataset.k;if(!card||!k||!db)return;
+  const s=S.services.find(x=>x.id===card.dataset.id);if(!s)return;
+  s[k]=k==='price'?Number(e.target.value)||0:k==='hourly'?!!e.target.value:e.target.value;
+  clearTimeout(svcT[s.id]);svcT[s.id]=setTimeout(()=>db.doc('services/'+s.id).set({...s}).catch(err=>note(err.message)),600);
+});
+$('#slist').addEventListener('change',e=>{if(e.target.dataset.k==='hourly')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+$('#slist').addEventListener('click',async e=>{
+  if(!e.target.matches('[data-del]'))return;const id=e.target.closest('[data-id]').dataset.id;
+  if(!e.target.dataset.c){e.target.dataset.c=1;e.target.textContent='Tap again to remove';return}
+  try{await db.doc('services/'+id).delete()}catch(err){note(err.message)}
+});
+$('#newsvc').addEventListener('click',async()=>{
+  if(!db)return;const s={id:uid('s'),name:'',price:0,hourly:false,order:Date.now()};
+  S.services.push(s);renderServices();
+  const ins=document.querySelectorAll('#slist [data-k=name]');ins[ins.length-1]?.focus();
+  try{await db.doc('services/'+s.id).set(s)}catch(err){note(err.message)}
+});
+
+/* ---------- settings ---------- */
+let setT=null;
+function renderSettings(){
+  const yy=String(new Date().getFullYear()).slice(2);$('#s-lastl').textContent='Last Job Number Used in 20'+yy;if(document.activeElement!==$('#s-last'))$('#s-last').value=(S.set.lastByYear||{})[yy]||0;
+  for(const el of document.querySelectorAll('[data-sl]'))if(document.activeElement!==el)el.value=((S.set.included||[])[+el.dataset.sl]||[]).join('\n');
+  for(const el of document.querySelectorAll('[data-s]'))if(document.activeElement!==el)el.value=S.set[el.dataset.s]??'';
+  $('#s-next').textContent='Next new job will be '+nextNo();
+}
+for(const el of document.querySelectorAll('[data-s]'))el.addEventListener('input',()=>{
+  if(!db||!S.setLoaded)return;
+  S.set[el.dataset.s]=el.type==='number'?Number(el.value)||0:el.value;
+  $('#s-next').textContent='Next new job will be '+nextNo();
+  $('#ssaved').textContent='Saving…';clearTimeout(setT);
+  setT=setTimeout(()=>db.doc('app/settings').set({...S.set}).then(()=>$('#ssaved').textContent='Saved').catch(err=>$('#ssaved').textContent='Not saved: '+err.message),700);
+});
+
+for(const el of document.querySelectorAll('[data-sl]'))el.addEventListener('input',()=>{
+  if(!db||!S.setLoaded)return;
+  const inc=[0,1,2].map(i=>((S.set.included||[])[i]||[]).slice());inc[+el.dataset.sl]=el.value.split('\n').map(x=>x.trim()).filter(Boolean);S.set.included=inc;
+  $('#ssaved').textContent='Saving…';clearTimeout(setT);
+  setT=setTimeout(()=>db.doc('app/settings').set({...S.set}).then(()=>$('#ssaved').textContent='Saved').catch(err=>$('#ssaved').textContent='Not saved: '+err.message),700);
+});
+$('#s-last').addEventListener('input',e=>{
+  if(!db||!S.setLoaded)return;const yy=String(new Date().getFullYear()).slice(2);
+  S.set.lastByYear={...(S.set.lastByYear||{}),[yy]:Number(e.target.value)||0};
+  $('#s-next').textContent='Next new job will be '+nextNo();
+  $('#ssaved').textContent='Saving…';clearTimeout(setT);
+  setT=setTimeout(()=>db.doc('app/settings').set({...S.set}).then(()=>$('#ssaved').textContent='Saved').catch(err=>$('#ssaved').textContent='Not saved: '+err.message),700);
+});
+const addDays=(s,n)=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return '';const d=new Date(+m[1],+m[2]-1,+m[3]+(Number(n)||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- PDF helpers ---------- */
+const W=595.28,H=841.89,PINK=[234,78,126],DARK=[34,34,34],GREY=[85,85,85];
+function needPdf(){if(!window.jspdf){$('#mkmsg').textContent='The PDF tool has not loaded yet. Check your connection and try again.';return false}return true}
+async function photoData(id,w,h){
+  const im=new Image(),ou=URL.createObjectURL(await P.blob(id));im.src=ou;await im.decode();setTimeout(()=>URL.revokeObjectURL(ou),5000);
+  const tw=Math.round(w*3),th=Math.round(h*3),cv=document.createElement('canvas');cv.width=tw;cv.height=th;const g=cv.getContext('2d');
+  const iw=im.naturalWidth,ih=im.naturalHeight;
+  if(iw<ih){const s=Math.max(tw/iw,th/ih);g.drawImage(im,(tw-iw*s)/2,(th-ih*s)/2,iw*s,ih*s)}
+  else{g.fillStyle='#f3f3f3';g.fillRect(0,0,tw,th);const s=Math.min(tw/iw,th/ih);g.drawImage(im,(tw-iw*s)/2,(th-ih*s)/2,iw*s,ih*s)}
+  return cv.toDataURL('image/jpeg',.82);
+}
+const fileSafe=s=>s.replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').trim();
+function shortSite(s){const p=(s||'').split(',').map(x=>x.trim()).filter(Boolean);return (p.length>=3?p.slice(0,-2):p.slice(0,1)).join(' ')}
+const DOCK={Quote:'quote',Invoice:'invoice','Completion Report':'report'};
+async function save(name,doc){
+  const blob=doc.output('blob'),kind=DOCK[Object.keys(DOCK).find(k=>name.startsWith(k))]||'other',job=S.cur;
+  if(assets&&job){
+    $('#mkmsg').textContent='Saving to this job…';
+    try{
+      const r=await assets.upload(new Blob([blob],{type:'application/pdf'}));
+      const old=(job.docs||{})[kind];
+      job.docs={...(job.docs||{}),[kind]:{id:r.id,name,at:Date.now()}};
+      if(S.cur===job){touch();await flush()}else if(db){await db.doc('jobs/'+job.id).set(JSON.parse(JSON.stringify(job,(k,v)=>k[0]==='_'?undefined:v)))}
+      if(old&&old.id&&old.id!==r.id)dropAsset(old.id);
+      if(S.cur===job){renderDocs();$('#mkmsg').textContent='Saved to this job.'}
+      return;
+    }catch(err){$('#mkmsg').textContent='Could not save to the job ('+(err.message||err.code)+'). Downloading instead…'}
+  }
+  if(!dl){$('#mkmsg').textContent='Saving is not available in this view.';return}
+  try{await dl.save({filename:name,data:blob});$('#mkmsg').textContent='Downloaded '+name}
+  catch(err){$('#mkmsg').textContent=err.code==='declined'?'Download cancelled.':'Could not save: '+(err.message||err.code)}
+}
+function renderDocs(){
+  const j=S.cur;if(!j)return;mode();const d=j.docs||{};
+  const rows=[['quote','Quote'],['invoice','Invoice'],['report','Completion Report']].filter(([k])=>d[k]&&d[k].id);
+  $('#docs').innerHTML=rows.length?'<label style="margin:6px 0 0">Saved Documents</label>'+rows.map(([k,l])=>{const x=d[k],t=new Date(x.at);
+    return `<div class="doc" data-k="${k}"><span class="ico">PDF</span><div><b>${esc(x.name)}</b><small>${esc(l)} · created ${esc(t.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))} at ${esc(t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}))}</small></div><a href="${esc(P.open(x.id))}" target="_blank" rel="noopener">Open</a>${dl?'<button data-dl>Download</button>':''}<button class="q" data-remake="${k}">Remake</button></div>`}).join(''):'';
+  if(d.invoice&&dl&&j.status==='Invoiced'){
+    const days=daysSince(j.invoicedDate||j.date);
+    $('#docs').insertAdjacentHTML('afterbegin',`<div class="share remind">${P.email?'<button data-mail="remind" style="width:100%;min-height:48px;margin-bottom:8px">Email Payment Reminder</button>':''}<button data-remind>${P.email?'Share Reminder':'Send Payment Reminder'}</button><p class="saved">Invoice sent ${days} day${days===1?'':'s'} ago${days>OVERDUE?' – now overdue':''}. Shares the invoice and copies a reminder message.</p></div>`);
+  }
+  if(d.invoice&&d.report&&dl){
+    const c=clientOf(j)||{};
+    $('#docs').insertAdjacentHTML('afterbegin',`<div class="share">${P.email?'<button class="p" data-mail="both" style="width:100%;min-height:52px;font-size:16px;margin-bottom:8px">Email Invoice &amp; Report to Client</button>':''}<button class="${P.email?'':'p'}" data-share>Share Invoice &amp; Report</button>
+      ${c.email?`<div class="adds" style="margin-top:8px"><button data-copy="${esc(c.email)}">Copy ${esc(c.email)}</button></div>`:''}</div>`);
+  }
+}
+let pdfLib=null;
+function loadPdfLib(){return pdfLib||(pdfLib=new Promise((res,rej)=>{if(window.PDFLib)return res(window.PDFLib);const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js';sc.onload=()=>res(window.PDFLib);sc.onerror=()=>{pdfLib=null;rej(new Error('The PDF tool could not load. Check your signal and try again.'))};document.head.appendChild(sc)}))}
+async function shareBoth(btn,skipCopy){
+  const j=S.cur,d=(j&&j.docs)||{};if(!d.invoice||!d.report||!dl)return;
+  let copied=false;if(!skipCopy){try{navigator.clipboard.writeText(bothMessage(j)).then(()=>{copied=true},()=>{})}catch(_){}}
+  btn.disabled=true;$('#mkmsg').textContent='Preparing…';
+  try{
+    const {PDFDocument}=await loadPdfLib(),out=await PDFDocument.create();
+    for(const x of [d.invoice,d.report]){const src=await PDFDocument.load(await (await P.blob(x.id)).arrayBuffer());(await out.copyPages(src,src.getPageIndices())).forEach(pg=>out.addPage(pg))}
+    const bytes=await out.save(),name=fileSafe(`Invoice and Completion Report - ${shortSite(j.site)} ${shortDate(j.date)}`)+'.pdf';
+    P.shareText=bothMessage(j);await dl.save({filename:name,data:new Blob([bytes],{type:'application/pdf'})});
+    $('#mkmsg').textContent=copied?'Shared. The email message is copied: tap and hold in the email body, then Paste.':'Shared '+name;
+  }catch(err){$('#mkmsg').textContent=err.code==='declined'?'Share cancelled.':'Could not share: '+(err.message||err.code)}
+  btn.disabled=false;
+}
+function openMail(kind){
+  const j=S.cur,d=j.docs||{},c=clientOf(j)||{};
+  const su=kind==='remind'?`Payment reminder – Invoice ${invNo(j)} – ${j.site}`:`Invoice ${invNo(j)} & Completion Report – ${j.site}`;
+  const body=kind==='remind'?reminderMessage(j):bothMessage(j),files=kind==='remind'?[d.invoice]:[d.invoice,d.report];
+  $('#mailbox')?.remove();
+  $('#docs').insertAdjacentHTML('afterbegin',`<div class="sec" id="mailbox" data-kind="${kind}" style="margin-bottom:10px"><h3>Email to Client</h3>
+    <div class="g"><div class="full"><label for="m-to">To</label><input id="m-to" type="email" value="${esc(c.email||'')}" placeholder="client@example.com"></div>
+    <div class="full"><label for="m-su">Subject</label><input id="m-su" value="${esc(su)}"></div>
+    <div class="full"><label for="m-body">Message</label><textarea id="m-body" style="min-height:220px">${esc(body)}</textarea></div>
+    <div class="full saved">Attached: ${files.filter(Boolean).map(f=>esc(f.name)).join(' and ')}. Sent from ${esc(S.set.email||'your Gmail')}.</div></div>
+    <div class="adds"><button class="p" data-mailsend>Send Email</button><button data-mailx>Cancel</button></div></div>`);
+  $('#m-to').focus();
+}
+async function sendMail(btn){
+  const j=S.cur,box=$('#mailbox'),d=j.docs||{},kind=box.dataset.kind,to=$('#m-to').value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(to)){$('#m-to').focus();$('#mkmsg').textContent='Add the client\'s email address first.';return}
+  const files=(kind==='remind'?[d.invoice]:[d.invoice,d.report]).filter(Boolean);
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+    await P.email({to,subject:$('#m-su').value,body:$('#m-body').value,fileIds:files.map(f=>f.id),fileNames:files.map(f=>f.name),fromName:S.set.contact+' – '+S.set.name});
+    j.emails=[...(j.emails||[]),{to,at:Date.now(),kind}];if(kind==='remind')j.reminders=[...(j.reminders||[]),today()];touch();
+    const c=clientOf(j);if(c&&c.id&&!c.email&&db){db.doc('clients/'+c.id).set({...c,email:to}).catch(()=>{})}
+    box.remove();$('#mkmsg').textContent='Email sent to '+to+'.';
+  }catch(err){btn.disabled=false;btn.textContent='Send Email';$('#mkmsg').textContent='Could not send: '+(err.message||err)}
+}
+function reminderMessage(j){const st=S.set,c=clientOf(j)||{},first=(c.name||'').split(' ')[0]||'there';
+  return `Hi ${first},\n\nJust a friendly reminder that Invoice ${invNo(j)} for the clean at ${j.site} completed on ${longDate(j.date)} is still outstanding. The amount due is £${money(total(j))}.\n\nI've attached the invoice again for you. Payment details are on the invoice.\n\nKind regards,\n\n${st.contact}\n${st.name}\n${st.phone}`}
+function bothMessage(j){const st=S.set,c=clientOf(j)||{},first=(c.name||'').split(' ')[0]||'there';
+  return `Hi ${first},\n\nPlease find attached Invoice ${invNo(j)} and the Completion Report for the clean at ${j.site} completed on ${longDate(j.date)}.\n\nPayment details are on the invoice.\n\nKind regards,\n\n${st.contact}\n${st.name}\n${st.phone}`}
+function mailText(j,k){
+  const st=S.set,c=clientOf(j)||{},first=(c.name||'').split(' ')[0]||'there',tot='£'+money(total(j));
+  const sign=`\n\nKind regards,\n${st.contact}\n${st.name}\n${st.phone}`;
+  if(k==='quote')return [`Quote ${j.invoiceNo} – ${j.site}`,`Hi ${first},\n\nPlease find attached quote ${j.invoiceNo} for the clean at ${j.site}. The total is ${tot}, and the quote is valid until ${longDate(addDays(j.quoteDate||j.date,st.quoteDays||30))}.\n\nJust reply to this email to book in, or if you have any questions.`+sign];
+  if(k==='invoice')return [`Invoice ${j.invoiceNo} – ${j.site}`,`Hi ${first},\n\nPlease find attached invoice ${j.invoiceNo} for the clean at ${j.site} on ${longDate(j.date)}. The total due is ${tot}. Payment details are on the invoice.\n\n${st.thanks}`+sign];
+  return [`Completion Report – ${j.site}`,`Hi ${first},\n\nPlease find attached the completion report for ${j.site}, with photos of the property taken on ${longDate(j.date)}.`+sign];
+}
+function gmail(to,su,body){const q=new URLSearchParams({view:'cm',fs:'1',to:to||'',su,body});if(S.set.email)q.set('authuser',S.set.email);return 'https://mail.google.com/mail/?'+q.toString()}
+$('#docs').addEventListener('click',async e=>{
+  if(e.target.matches('[data-share]')){shareBoth(e.target);return}
+  if(e.target.matches('[data-mail]')&&S.cur){openMail(e.target.dataset.mail);return}
+  if(e.target.matches('[data-mailsend]')&&S.cur){sendMail(e.target);return}
+  if(e.target.matches('[data-mailx]')){$('#mailbox')?.remove();return}
+  if(e.target.matches('[data-remind]')&&S.cur){
+    const j=S.cur,x=(j.docs||{}).invoice,btn=e.target;if(!x)return;
+    let copied=false;try{navigator.clipboard.writeText(reminderMessage(j)).then(()=>{copied=true},()=>{})}catch(_){}
+    btn.disabled=true;
+    try{const b=await P.blob(x.id);P.shareText=reminderMessage(j);await dl.save({filename:x.name,data:b});
+      j.reminders=[...(j.reminders||[]),today()];touch();
+      $('#mkmsg').textContent=copied?'Reminder ready. The message is copied: tap and hold in the email body, then Paste.':'Invoice shared.'}
+    catch(err){$('#mkmsg').textContent=err.code==='declined'?'Cancelled.':'Could not share: '+(err.message||err.code)}
+    btn.disabled=false;return}
+  if(e.target.matches('[data-remake]')){const b=$({quote:'#mkquo',invoice:'#mkinv',report:'#mkrep'}[e.target.dataset.remake]);if(b){e.target.textContent='Remaking…';b.click()}return}
+  if(e.target.matches('[data-copy]')&&S.cur){const t=e.target.dataset.copy,old=e.target.textContent;try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy not allowed here'}setTimeout(()=>e.target.textContent=old,1800);return}
+  if(e.target.matches('[data-em]')&&S.cur){
+    const k=e.target.closest('.doc').dataset.k,box=$('#docs').querySelector(`[data-emk="${k}"]`),c=clientOf(S.cur)||{},[su,body]=mailText(S.cur,k);
+    box.classList.toggle('hide');
+    box.innerHTML=`<p>${c.email?'To: <b>'+esc(c.email)+'</b>':'This client has no email saved. Add one on the Clients tab, or type it into Gmail.'}</p>
+      <ol><li>${dl?'<button data-dlk="'+k+'">Download the PDF</button>':'Download the PDF'}</li><li><a href="${esc(gmail(c.email,su,body))}" target="_blank" rel="noopener">Open Gmail</a> and attach the PDF you just downloaded</li></ol>
+      <button data-cp>Copy message instead</button><textarea readonly>${esc(body)}</textarea>`;
+    return;
+  }
+  if(e.target.matches('[data-cp]')){const t=e.target.parentElement.querySelector('textarea');try{await navigator.clipboard.writeText(t.value);e.target.textContent='Copied'}catch(_){t.select();e.target.textContent='Select and copy the text below'}return}
+  if(e.target.matches('[data-dlk]')){e.target.closest('.em').previousElementSibling.querySelector('[data-dl]')?.click();return}
+  if(!e.target.matches('[data-dl]')||!S.cur||!dl)return;
+  const x=(S.cur.docs||{})[e.target.closest('.doc').dataset.k];if(!x)return;
+  try{const b=await P.blob(x.id);P.shareText=null;await dl.save({filename:x.name,data:b});$('#mkmsg').textContent='Downloaded '+x.name}
+  catch(err){$('#mkmsg').textContent=err.code==='declined'?'Download cancelled.':'Could not download: '+(err.message||err.code)}
+});
+
+/* ---------- invoice PDF ---------- */
+async function makeQuote(j){return makeInvoice(j,true)}
+async function makeInvoice(j,Q=false){
+  const qd=j.quoteDate||j.date||today(),until=longDate(addDays(qd,S.set.quoteDays||30));
+  const st=S.set,c=clientOf(j)||{},{jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'});
+  d.setTextColor(0);d.setFont('helvetica','bold');d.setFontSize(11);d.text(st.name,35,47);
+  d.setFont('helvetica','normal');d.setFontSize(9);d.text(st.address,35,61);d.text(st.phone,35,75);
+  d.addImage(LOGO,'JPEG',437,50,125,125);
+  d.setFont('helvetica','bold');d.setFontSize(22);d.text(Q?'QUOTE':'INVOICE',35,128);
+  d.setFontSize(10);
+  const row=(l,v,y)=>{d.setFont('helvetica','bold');d.text(l,35,y);d.setFont('helvetica','normal');const t=d.splitTextToSize(v||'',280);d.text(t,143,y);return y+13.5*t.length};
+  let y=Q?row('Valid Until',until,row('Date',longDate(qd),row('Quote No.',j.invoiceNo,174)+1)+1):row('Date',longDate(j.date),row('Invoice No.',invNo(j),174)+1);y=row('Site Address',j.site,y+1);
+  y+=20;const bill=[c.name,c.company,...(c.address||[])].filter(Boolean);
+  d.setFont('helvetica','bold');d.text(Q?'Quote For':'Bill To',35,y);d.setFont('helvetica','normal');bill.forEach((b,i)=>d.text(b,143,y+i*13.5));
+  y=Math.max(320,y+bill.length*13.5+12);
+  const x0=36,c1=375,c2=410,c3=489,x1=560;
+  d.setLineWidth(.6);d.setDrawColor(0);
+  d.setFillColor(...PINK);d.rect(x0,y,x1-x0,15,'F');d.rect(x0,y,x1-x0,15);[c1,c2,c3].forEach(x=>d.line(x,y,x,y+15));
+  d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(9.5);
+  d.text('Itemised Costs',x0+5,y+11);d.text('Qty',(c1+c2)/2,y+11,{align:'center'});d.text('Unit Price (£)',(c2+c3)/2,y+11,{align:'center'});d.text('Total (£)',x1-5,y+11,{align:'right'});
+  y+=15;d.setTextColor(0);d.setFont('helvetica','normal');
+  for(const l of j.lines||[]){
+    const t=d.splitTextToSize(l.desc||'',c1-x0-10),h=Math.max(15,t.length*11.5+4);
+    d.rect(x0,y,x1-x0,h);[c1,c2,c3].forEach(x=>d.line(x,y,x,y+h));
+    d.text(t,x0+5,y+11);d.text(String(l.qty??''),(c1+c2)/2,y+11,{align:'center'});
+    d.text(money(l.price),c3-5,y+11,{align:'right'});d.text(money((Number(l.qty)||0)*(Number(l.price)||0)),x1-5,y+11,{align:'right'});y+=h;
+  }
+  d.rect(x0,y,x1-x0,22);d.line(c1,y,c1,y+22);d.line(c3,y,c3,y+22);
+  d.setFont('helvetica','bolditalic');d.text(st.thanks||'',(x0+c1)/2,y+14.5,{align:'center'});
+  d.setFont('helvetica','bold');d.text('Subtotal (£)',c1+5,y+14.5);d.text(money(sub(j)),x1-5,y+14.5,{align:'right'});y+=22;
+  for(const [l,v] of [['Other (£)',Number(j.other)||0],['Total (£)',total(j)]]){d.rect(c1,y,x1-c1,28);d.line(c3,y,c3,y+28);d.text(l,c1+5,y+17.5);d.text(money(v),x1-5,y+17.5,{align:'right'});y+=28}
+  d.rect(c1,y,x1-c1,28);d.setFontSize(8.5);d.text(Q?'This quote is valid until '+until:(st.terms||''),(c1+x1)/2,y+17.5,{align:'center'});
+  d.setDrawColor(...PINK);d.setLineWidth(1.5);d.line(34,659,561,659);
+  d.setFontSize(10);
+  if(Q){
+    d.text("What's Included",35,675);d.setFontSize(8);
+    const inc=st.included||[],cw=(561-35)/3;
+    INC_T.forEach((t,i)=>{const x=35+i*cw;d.setFont('helvetica','bold');d.setTextColor(...PINK);d.text(t.toUpperCase(),x,690);d.setTextColor(0);d.setFont('helvetica','normal');
+      let yy=702;for(const it of (inc[i]||[]).slice(0,8)){const t2=d.splitTextToSize('• '+it,cw-10);d.text(t2,x,yy);yy+=t2.length*10}});
+    d.setFontSize(10);
+  }else{
+  d.text('Payment Info',35,675);d.setFont('helvetica','normal');
+  [['Beneficiary',st.beneficiary],['Bank Name',st.bank],['Account No.',st.account],['Sort Code',st.sortCode]].forEach(([l,v],i)=>{d.text(l,35,691+i*15);d.text(String(v||''),107,691+i*15)});
+  }
+  d.text(`If you have any questions, please contact ${st.contact} ${st.phone}`,W/2,797,{align:'center'});
+  const fno=(st.filePrefix&&st.prefix&&(j.invoiceNo||'').startsWith(st.prefix))?st.filePrefix+j.invoiceNo.slice(st.prefix.length):j.invoiceNo;
+  await save(fileSafe(Q?`Quote - ${j.invoiceNo} ${shortDate(qd)}`:`Invoice - ${fno} ${shortDate(j.date)}`)+'.pdf',d);
+}
+
+/* ---------- completion report PDF ---------- */
+async function makeReport(j){
+  const st=S.set,c=clientOf(j)||{},{jsPDF}=window.jspdf,d=new jsPDF({unit:'pt',format:'a4'});
+  const rooms=(j.rooms||[]).map(r=>({...r,before:(r.before||[]).filter(p=>p.assetId),after:(r.after||[]).filter(p=>p.assetId)})).filter(r=>r.before.length+r.after.length);
+  const nb=rooms.reduce((a,r)=>a+r.before.length,0),na=rooms.reduce((a,r)=>a+r.after.length,0);
+  if(!nb&&!na){$('#mkmsg').textContent='Add some photos first.';return}
+  const both=nb>0,M=42,CW=W-2*M,COLS=both?4:3,GAP=both?10:12,PW=(CW-(COLS-1)*GAP-12)/COLS,PH=PW*4/3,ROW=PH+24,BOT=H-50;
+  const contact=`If you have any questions, please contact ${st.contact} ${st.phone}`;
+  const service=(j.lines||[]).map(l=>(Number(l.qty)>1?l.qty+' × ':'')+(l.desc||'')).filter(Boolean).join(' + ');
+  const info=[['Job No.',jobNo(j)],['Date Completed',longDate(j.date)],['Site Address',j.site],['Client',clientLabel(c)],['Service',service],['Photographs',both?`${nb+na} (${nb} before, ${na} after)`:String(na)]];
+  const ckRooms=(j.rooms||[]).filter(r=>listFor(r.name).length);if(ckRooms.length&&ckRooms.every(checkDone))info.push(['Checklist','All rooms completed to the Sparkle & Shine checklist']);
+  // page 1 header
+  d.setTextColor(...DARK);d.setFont('helvetica','bold');d.setFontSize(12);d.text(st.name,M+5,50);
+  d.setFont('helvetica','normal');d.setFontSize(7.5);d.text(st.address,M+5,62);d.text(st.phone,M+5,73);
+  d.setFont('helvetica','bold');d.setFontSize(19);d.text('COMPLETION REPORT',M+5,113);
+  d.setFont('helvetica','italic');d.setFontSize(9);d.setTextColor(...GREY);d.text('Photographic record of completed cleaning works',M+5,131);
+  d.setFont('helvetica','bold');d.setFontSize(10);d.setTextColor(...PINK);d.text('Job No. '+jobNo(j),M+5,150);
+  d.addImage(LOGO,'JPEG',W-M-112,42,106,106);
+  d.setDrawColor(...PINK);d.setLineWidth(1.2);d.line(M,172,W-M,172);
+  let y=194;d.setFontSize(9);d.setTextColor(...DARK);
+  for(const [k,v] of info){d.setFont('helvetica','bold');d.text(k,M+5,y);d.setFont('helvetica','normal');const t=d.splitTextToSize(v||'',CW-130);d.text(t,M+125,y);y+=18+(t.length-1)*11}
+  y+=4;d.line(M,y,W-M,y);
+  const intro=both?'The property was cleaned throughout on the date above. The photographs below were taken before the clean and on completion, and are grouped by room as a record of the condition in which the property was left.':'The property was cleaned throughout on the date above. The photographs below were taken on completion and are grouped by room as a record of the condition in which the property was left.';
+  const it=d.splitTextToSize(intro,CW-10);d.text(it,M,y+20,{lineHeightFactor:1.35});y+=20+it.length*12+14;
+  const header=()=>{d.setFont('helvetica','bold');d.setFontSize(8);d.setTextColor(...DARK);d.text(st.name,M,34);const x=M+d.getTextWidth(st.name);d.setFont('helvetica','normal');d.setTextColor(...GREY);d.text('  |  Completion Report  |  Job No. '+jobNo(j),x,34);d.text(j.site||'',W-M,34,{align:'right'});d.setDrawColor(...PINK);d.setLineWidth(.7);d.line(M,40,W-M,40);return 48};
+  const newPage=()=>{d.addPage();return header()};
+  const bar=(name,b,a)=>{d.setFillColor(...PINK);d.rect(M,y,CW,15,'F');d.setTextColor(255);d.setFont('helvetica','bold');d.setFontSize(11);d.text(name,M+5,y+11);const p=[];if(b)p.push(b+' before');if(a)p.push(a+' after');d.setFont('helvetica','normal');d.setFontSize(7.5);d.text(both?p.join(', '):(a+(a===1?' photo':' photos')),W-M-3,y+10.5,{align:'right'});y+=22};
+  const label=l=>{if(!both)return;d.setFont('helvetica','bold');d.setFontSize(9);l==='After'?d.setTextColor(...PINK):d.setTextColor(...GREY);const t=l.toUpperCase();d.text(t,M+6,y+9);d.setDrawColor(221);d.setLineWidth(.5);d.line(M+12+d.getTextWidth(t),y+6,W-M-6,y+6);y+=16};
+  let n=0,total=nb+na;
+  const prog=()=>{$('#mkmsg').textContent=`Building report… ${n} of ${total} photos`};
+  const LBL=both?16:0;
+  for(const r of rooms){
+    if(y+22+LBL+ROW>BOT)y=newPage();
+    bar(r.name||'Room',r.before.length,r.after.length);
+    for(const [l,items] of [['Before',r.before],['After',r.after]]){
+      if(!items.length)continue;
+      if(y+LBL+ROW>BOT){y=newPage();bar((r.name||'Room')+' (continued)',0,0)}
+      label(l);
+      for(let i=0;i<items.length;i+=COLS){
+        if(y+ROW>BOT){y=newPage();bar((r.name||'Room')+' (continued)',0,0);label(l)}
+        for(let k=0;k<COLS&&i+k<items.length;k++){
+          const p=items[i+k],x=M+6+k*(PW+GAP);n++;prog();
+          try{d.addImage(await photoData(p.assetId,PW,PH),'JPEG',x,y,PW,PH)}catch(_){d.setFillColor(243);d.rect(x,y,PW,PH,'F')}
+          const lab='Photo '+n;d.setFontSize(7.5);d.setFont('helvetica','bold');const w1=d.getTextWidth(lab+'  ');d.setFont('helvetica','normal');
+          let cap=p.cap||'';while(cap&&d.getTextWidth(cap)+w1>PW+8)cap=cap.slice(0,-1);
+          const w2=d.getTextWidth(cap),sx=x+PW/2-(w1+w2)/2;
+          d.setTextColor(...PINK);d.setFont('helvetica','bold');d.text(lab,sx,y+PH+11);d.setTextColor(...GREY);d.setFont('helvetica','normal');d.text(cap,sx+w1,y+PH+11);
+        }
+        y+=ROW;
+      }
+      y+=2;
+    }
+    y+=8;
+  }
+  if(y+40>BOT)y=newPage();
+  d.setFontSize(9);d.setTextColor(...DARK);d.setFont('helvetica','normal');d.text('Completed by '+st.name,M+5,y+12);
+  d.setFont('helvetica','bold');d.setTextColor(...PINK);d.text(st.thanks||'',M+5,y+26);
+  const N=d.getNumberOfPages();
+  for(let i=1;i<=N;i++){d.setPage(i);d.setFont('helvetica','normal');d.setFontSize(8);d.setTextColor(...GREY);d.text(contact,M,H-30);d.text(`Page ${i} of ${N}`,W-M,H-30,{align:'right'})}
+  await save(fileSafe(`Completion Report - ${shortSite(j.site)} ${shortDate(j.date)}`)+'.pdf',d);
+}
+async function run(btn,fn){
+  if(!S.cur||!needPdf())return;flush();
+  if(btn.id!=='mkinv'&&btn.id!=='mkquo'&&pendingCount(S.cur)){$('#mkmsg').textContent=pendingCount(S.cur)+' photo(s) are still waiting to upload. Try again once you have signal.';pump();return}
+  btn.disabled=true;$('#mkmsg').textContent='Building…';
+  try{await fn(S.cur)}catch(err){console.error(err);$('#mkmsg').textContent='Something went wrong building the PDF: '+(err.message||err)}
+  btn.disabled=false;
+}
+$('#mkinv').addEventListener('click',e=>run(e.currentTarget,async j=>{await makeInvoice(j);if(S.cur===j&&j.status==='Draft'&&(j.docs||{}).invoice){j.status='Invoiced';$('#jstatus').value='Invoiced';stamp();mode();touch()}}));
+$('#mkquo').addEventListener('click',e=>run(e.currentTarget,makeQuote));
+$('#finish').addEventListener('click',async e=>{
+  const j=S.cur,btn=e.currentTarget;if(!j||!needPdf())return;
+  if(pendingCount(j)){$('#mkmsg').textContent=pendingCount(j)+' photo(s) are still waiting to upload. Finish again once you have signal.';pump();return}
+  if(!(j.lines||[]).length){$('#mkmsg').textContent='Add the invoice lines first.';return}
+  let copied=false;try{navigator.clipboard.writeText(bothMessage(j)).then(()=>{copied=true},()=>{})}catch(_){}
+  btn.disabled=true;flush();
+  try{
+    if(!(j.docs||{}).invoice){$('#mkmsg').textContent='Creating invoice…';await makeInvoice(j);if(j.status==='Draft'){j.status='Invoiced';$('#jstatus').value='Invoiced';stamp();touch()}}
+    if(!(j.docs||{}).report){$('#mkmsg').textContent='Creating completion report…';await makeReport(j)}
+    if(S.cur===j){mode();renderDocs();const sb=$('#docs [data-share]');if(sb)await shareBoth(sb,true);if(copied&&!/cancel|Could not/.test($('#mkmsg').textContent))$('#mkmsg').textContent='Done. The email message is copied: tap and hold in the email body, then Paste.'}
+  }catch(err){$('#mkmsg').textContent='Something went wrong: '+(err.message||err)}
+  btn.disabled=false;
+});
+$('#copyjob').addEventListener('click',async()=>{
+  const o=S.cur;if(!o||!db||!S.setLoaded)return;flush();
+  const no=nextNo(),c=clientOf(o);
+  const j={id:uid('j'),invoiceNo:no,date:today(),quoteDate:today(),site:'',siteParts:['','','',''],clientId:o.clientId||'',client:c?{name:c.name,company:c.company,address:c.address}:null,lines:JSON.parse(JSON.stringify(o.lines||[])),other:Number(o.other)||0,rooms:(o.rooms||[]).map(r=>({id:uid('r'),name:r.name,before:[],after:[]})),status:'Quote',createdAt:Date.now(),updatedAt:Date.now()};
+  S.jobs.unshift(j);
+  try{await db.doc('jobs/'+j.id).set(j)}catch(err){note('Could not copy: '+err.message);return}
+  const yy=no.slice((S.set.prefix||'').length,(S.set.prefix||'').length+2),n=seqOf(no),L={...(S.set.lastByYear||{})};
+  if(n>(Number(L[yy])||0)){L[yy]=n;S.set.lastByYear=L;db.doc('app/settings').set({...S.set}).catch(()=>{})}
+  location.hash='job-'+j.id;
+});
+$('#mkrep').addEventListener('click',e=>run(e.currentTarget,makeReport));
+
+/* ---------- backup ---------- */
+$('#backup').addEventListener('click',async()=>{
+  if(!dl){$('#bkmsg').textContent='Downloads are not available in this view.';return}
+  const data={app:'Sparkle & Shine',exported:new Date().toISOString(),settings:S.set,clients:S.clients,services:S.services,jobs:S.jobs};
+  try{await dl.save({filename:`Sparkle & Shine Backup ${today()}.json`,data:JSON.stringify(data,null,1)});$('#bkmsg').textContent='Backup saved.'}
+  catch(err){$('#bkmsg').textContent=err.code==='declined'?'Cancelled.':'Could not save: '+(err.message||err.code)}
+});
+
+/* ---------- year end ---------- */
+const MS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function yearRange(v){const y=+v.slice(1);return v[0]==='t'?[`${y}-04-06`,`${y+1}-04-05`]:[`${y}-01-01`,`${y}-12-31`]}
+function yearOpts(){
+  const ds=S.jobs.map(j=>j.paidDate||j.date).filter(Boolean).concat(today()),ys=[...new Set(ds.map(d=>+d.slice(0,4)))].sort((a,b)=>b-a),o=[];
+  const t=today(),cur=+t.slice(0,4)-(t.slice(5)<'04-06'?1:0);
+  for(let y=cur;y>=Math.min(...ys)-1;y--)o.push([`t${y}`,`Tax year ${y}/${String(y+1).slice(2)}`]);
+  for(const y of ys)o.push([`c${y}`,`Calendar year ${y}`]);
+  return o;
+}
+function paidIn(v){const [a,b]=yearRange(v);return S.jobs.filter(j=>j.status==='Paid'&&(j.paidDate||j.date)>=a&&(j.paidDate||j.date)<=b).sort((x,y)=>(x.paidDate||x.date).localeCompare(y.paidDate||y.date))}
+function renderYear(){
+  const sel=$('#ye-y'),keep=sel.value;sel.innerHTML=yearOpts().map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');if(keep&&[...sel.options].some(o=>o.value===keep))sel.value=keep;
+  const v=sel.value,[a,b]=yearRange(v),paid=paidIn(v),inc=paid.reduce((t,j)=>t+total(j),0);
+  const owed=S.jobs.filter(j=>j.status==='Invoiced'&&(j.invoicedDate||j.date)>=a&&(j.invoicedDate||j.date)<=b).reduce((t,j)=>t+total(j),0);
+  $('#ye-stats').innerHTML=[['Income Received','£'+money(inc),'k'],['Jobs Paid',String(paid.length)],['Average Job','£'+money(paid.length?inc/paid.length:0)],['Still Owed','£'+money(owed)]].map(([x,y,k])=>`<div class="stat ${k||''}"><span>${x}</span><b>${esc(y)}</b></div>`).join('');
+  const months=[];let [yy,mm]=[+a.slice(0,4),+a.slice(5,7)];for(let i=0;i<12;i++){months.push(`${yy}-${String(mm).padStart(2,'0')}`);mm++;if(mm>12){mm=1;yy++}}
+  const sums=months.map(m=>paid.filter(j=>(j.paidDate||j.date).startsWith(m)).reduce((t,j)=>t+total(j),0)),mx=Math.max(1,...sums);
+  $('#ye-months').innerHTML=months.map((m,i)=>`<div class="mrow ${sums[i]?'':'z'}"><span>${MS[+m.slice(5)-1]} ${m.slice(2,4)}</span><i style="width:${(sums[i]/mx*100).toFixed(1)}%"></i><b>£${money(sums[i])}</b></div>`).join('');
+  $('#ye-t').innerHTML=paid.map(j=>`<tr><td>${esc(invNo(j))}</td><td>${esc(longDate(j.paidDate||j.date))}</td><td>${esc(clientLabel(clientOf(j)))}</td><td>${esc(j.site)}</td><td class="n">£${esc(money(total(j)))}</td></tr>`).join('')||'<tr><td colspan="5" class="saved">No paid jobs in this period yet.</td></tr>';
+}
+$('#ye-y').addEventListener('change',renderYear);
+$('#ye-csv').addEventListener('click',async()=>{
+  const v=$('#ye-y').value,paid=paidIn(v),q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+  const rows=[['Invoice No','Date Paid','Job Date','Client','Site Address','Amount (£)'],...paid.map(j=>[invNo(j),j.paidDate||j.date,j.date,clientLabel(clientOf(j)),j.site,total(j).toFixed(2)]),[],['Total','','','','',paid.reduce((t,j)=>t+total(j),0).toFixed(2)]];
+  const label=$('#ye-y').selectedOptions[0].textContent;
+  if(!dl){note('Downloads are not available in this view.');return}
+  try{await dl.save({filename:`Sparkle & Shine Income - ${label.replace('/','-')}.csv`,data:rows.map(r=>r.map(q).join(',')).join('\r\n')})}catch(err){if(err.code!=='declined')note('Could not download: '+(err.message||err.code))}
+});
+
+/* ---------- data ---------- */
+route();
+(async()=>{
+  const timer=setTimeout(()=>{if(!S.jobsLoaded)note('Still connecting… your saved jobs will appear when the connection comes back.')},10000);
+  try{db=await P.use('db')}catch(_){db=null}
+  try{assets=await P.use('assets')}catch(_){assets=null}
+  try{dl=await P.use('downloads')}catch(_){dl=null}
+  if(!db){clearTimeout(timer);note(P.notConnected||'Open this app signed in to Claude to load and save jobs.');$('#joblist').innerHTML='<div class="empty">Jobs are not available in this view.</div>';return}
+  db.doc('app/settings').onSnapshot(s=>{
+    if(s.exists){S.set={...DEF,...s.data()};S.setLoaded=true}else if(!s.metadata.fromCache)S.setLoaded=true;
+    if(!$('#v-settings').classList.contains('hide'))renderSettings();
+  },err=>note('Settings could not load: '+err.message));
+  db.collection('clients').onSnapshot(q=>{
+    S.clients=q.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.company||a.name||'').localeCompare(b.company||b.name||''));
+    renderClients();if(S.cur)renderClientSelect();renderJobs();
+  },err=>note('Clients could not load: '+err.message));
+  db.collection('services').onSnapshot(q=>{
+    S.services=q.docs.map(x=>({...x.data(),id:x.id})).sort((a,b)=>(a.order||0)-(b.order||0));
+    const f=document.activeElement;if(!f||!f.closest('#slist'))renderServices();
+    if(S.cur)fillAddSvc();
+  },err=>note('Price list could not load: '+err.message));
+  db.collection('jobs').orderBy('createdAt','desc').limit(500).onSnapshot(q=>{
+    S.jobs=q.docs.map(x=>({...x.data(),id:x.id}));
+    if(!q.metadata.fromCache){S.jobsLoaded=true;clearTimeout(timer);note('');pump()}
+    renderJobs();
+    if(!$('#v-yearend').classList.contains('hide'))renderYear();
+    if(!$('#v-clients').classList.contains('hide'))renderClients();
+    const h=location.hash.slice(1);
+    if(h.startsWith('job-')&&!S.cur)openJob(h.slice(4));
+    else if(S.cur&&!dirty){
+      const fresh=S.jobs.find(x=>x.id===S.cur.id),a=document.activeElement;
+      if(fresh&&fresh.updatedAt>S.cur.updatedAt&&!(a&&a.closest('#v-job')&&a.matches('input,textarea,select'))){S.cur=JSON.parse(JSON.stringify(fresh));fillJob()}
+    }
+  },err=>{clearTimeout(timer);note('Jobs could not load: '+err.message)});
+})();
+}
+</script>
+</body>
+</html>
